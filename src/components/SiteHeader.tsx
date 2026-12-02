@@ -1,6 +1,8 @@
 import Link from 'next/link'
 
-import { contact, navigation } from '@/content/site'
+import { contact } from '@/content/site'
+
+import { MainNav } from './MainNav'
 
 export function SiteHeader() {
   return (
@@ -9,17 +11,7 @@ export function SiteHeader() {
         <Link href="/" className="font-serif text-xl no-underline">
           {contact.name}
         </Link>
-        <nav aria-label="Glavni meni">
-          <ul className="flex flex-wrap gap-x-5 gap-y-1">
-            {navigation.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className="inline-block py-2 no-underline hover:underline">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <MainNav />
         <a href={`tel:${contact.mobile.tel}`} className="hidden no-underline hover:underline lg:block">
           {contact.mobile.display}
         </a>
