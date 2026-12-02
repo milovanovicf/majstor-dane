@@ -4,6 +4,7 @@ import { draftMode } from 'next/headers'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { InquiryForm } from '@/components/InquiryForm'
 import { formatPrice } from '@/components/price'
 import { ShoeGallery } from '@/components/ShoeGallery'
 import { contact, viberHref, whatsappHref } from '@/content/site'
@@ -102,13 +103,15 @@ export default async function ShoePage({ params }: Props) {
         <h2 id="upit-naslov" className="text-xl">
           Upit za model {shoe.name}
         </h2>
-        {/* [TODO: M4] Inquiry form prefilled with this model replaces this paragraph. */}
-        <p className="mt-3">
-          Pozovite nas na <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>, pišite na{' '}
-          <a href={viberHref}>Viber</a> ili <a href={whatsappHref}>WhatsApp</a>, ili pošaljite e-mail na{' '}
-          <a href={`mailto:${contact.email}?subject=${encodeURIComponent(`Upit: ${shoe.name}`)}`}>{contact.email}</a>.
-          Navedite naziv modela, broj, visinu štikle i do kada vam trebaju cipele.
+        <p className="mt-3 text-muted">
+          Ili nas pozovite na <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>, pišite na{' '}
+          <a href={viberHref}>Viber</a> ili <a href={whatsappHref}>WhatsApp</a>.
         </p>
+        <div className="mt-6">
+          <InquiryForm
+            shoe={{ id: shoe.id, name: shoe.name, heelHeights: shoe.heelHeights, materials: shoe.materials }}
+          />
+        </div>
       </section>
     </article>
   )

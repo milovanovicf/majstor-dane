@@ -7,6 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Inquiry photos are shrunk in the browser to stay under this; Vercel's own cap is 4.5 MB.
+    serverActions: { bodySizeLimit: '4mb' },
+  },
   images: {
     localPatterns: [
       {

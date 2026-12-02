@@ -106,6 +106,25 @@
     transition: background-color 150ms;
   }
 
+  .field-input {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+  }
+
+  .field-input[aria-invalid='true'] {
+    border: 2px solid var(--color-accent);
+  }
+
+  .button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
   .button:hover {
     background: var(--color-ink);
   }
