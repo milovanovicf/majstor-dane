@@ -7,6 +7,7 @@ export const Users: CollectionConfig = {
   labels: { singular: 'Korisnik', plural: 'Korisnici' },
   auth: true,
   admin: {
+    group: 'Administracija',
     useAsTitle: 'email',
     defaultColumns: ['email', 'name', 'role'],
     hidden: ({ user }) => user?.role !== 'admin',

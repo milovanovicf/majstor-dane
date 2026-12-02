@@ -16,3 +16,14 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - The first user ever created becomes `admin` automatically; after that only an admin can set roles. The last admin can't be demoted or deleted.
 - `NEXT_PUBLIC_SERVER_URL` becomes Payload's `serverURL`, and the admin then accepts its login cookie only from that exact origin. Locally: leave it empty. Production: the canonical domain, with `www` redirected to it in Vercel. Previews: leave it empty, since preview URLs change per deploy.
 - Node is pinned per project through pnpm `devEngines.runtime` (24.23.0, as Payload 3.94 needs ≥ 24.22.3). pnpm downloads it; no system Node change needed.
+
+## Milestone 2
+
+- **Staff edit only the catalog** (models, categories, photos; inquiries from M4). Page copy, contact details and default SEO are changed by the developer in code. This replaces decision 6 and the brief's SiteSettings and page globals: there are no globals.
+- **Shoes use Payload drafts** (Sačuvaj nacrt / Objavi), max 10 versions per model, instead of a `status` field. The public API sees published models only. A model can be saved as a draft without photos or a category, but not published.
+- **Gallery** is one sortable `upload` field with `hasMany`; the first image is the cover. Heel heights and materials are `text` fields with `hasMany` (type, Enter).
+- **Categories** have at most two levels. A parent must be top-level, and a category with subcategories can't get a parent.
+- **Slugs** use Payload's built-in `slugField` with our own transliteration (č/ć→c, š→s, ž→z, đ→dj); the default drops those letters.
+- **SEO** is a plain `meta` group (title, description), no plugin. Empty means the page falls back to name and short description.
+- **Prices are stored in RSD** (whole dinars in `priceFrom`), not EUR. A conversion rate for showing other currencies comes later; the stored value stays RSD.
+- The admin "preview" button waits for M3, when the public URLs exist.
