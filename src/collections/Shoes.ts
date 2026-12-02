@@ -12,6 +12,7 @@ import type { CollectionConfig } from 'payload'
 
 import { loggedIn, publishedOrLoggedIn } from '@/access/roles'
 import { nameSlugField } from '@/fields/slug'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
 
 export const Shoes: CollectionConfig = {
   slug: 'shoes',
@@ -29,7 +30,9 @@ export const Shoes: CollectionConfig = {
     useAsTitle: 'name',
     defaultColumns: ['name', 'gallery', 'categories', 'priceFrom', 'featured', '_status'],
     listSearchableFields: ['name'],
+    preview: (doc) => (doc.id ? `/preview?id=${doc.id}` : null),
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     {
       type: 'tabs',

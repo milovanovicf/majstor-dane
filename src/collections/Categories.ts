@@ -2,6 +2,7 @@ import type { CollectionConfig, RelationshipFieldSingleValidation, Where } from 
 
 import { anyone, loggedIn } from '@/access/roles'
 import { nameSlugField } from '@/fields/slug'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
 
 const validateParent: RelationshipFieldSingleValidation = async (value, { id, req }) => {
   if (!value) return true
@@ -45,6 +46,7 @@ export const Categories: CollectionConfig = {
     defaultColumns: ['name', 'parent', 'sortOrder'],
     listSearchableFields: ['name'],
   },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: 'name', type: 'text', label: 'Naziv', required: true },
     {

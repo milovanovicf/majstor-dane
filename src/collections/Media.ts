@@ -1,11 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
 import { loggedIn } from '@/access/roles'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Slika', plural: 'Slike' },
   admin: { group: 'Katalog' },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   access: {
     read: () => true,
     create: loggedIn,
