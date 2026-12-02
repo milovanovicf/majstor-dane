@@ -71,7 +71,37 @@ async function findShoes(where: Where, limit = 200) {
   return docs
 }
 
-export const featuredShoes = cache(() => findShoes({ featured: { equals: true } }, 8))
+/**
+ * Up to `limit` models from the given categories (by slug), those marked "Istaknut" first, and at
+ * most one per category while there are categories left, so a short list shows the range.
+ */
+export const shoesFromCategories = cache(async (slugs: readonly string[], limit: number) => {
+  const { docs: categories } = await (await payload()).find({
+    collection: 'categories',
+    where: { slug: { in: [...slugs] } },
+    depth: 0,
+    limit: slugs.length,
+    pagination: false,
+  })
+  const shoes = await findShoes({ categories: { in: categories.map((category) => category.id) } })
+  const ordered = [...shoes.filter((shoe) => shoe.featured), ...shoes.filter((shoe) => !shoe.featured)]
+  const categoryOf = (shoe: Shoe) =>
+    shoe.categories.map((value) => (typeof value === 'object' ? value.id : value)).find((id) => categories.some((category) => category.id === id))
+
+  const picked: Shoe[] = []
+  const seen = new Set<number | undefined>()
+  for (const shoe of ordered) {
+    if (picked.length === limit) break
+    if (seen.has(categoryOf(shoe))) continue
+    picked.push(shoe)
+    seen.add(categoryOf(shoe))
+  }
+  for (const shoe of ordered) {
+    if (picked.length === limit) break
+    if (!picked.includes(shoe)) picked.push(shoe)
+  }
+  return picked
+})
 
 /** Models in a category or in any of its subcategories. */
 export async function shoesIn(category: Category) {
@@ -96,3 +126,16 @@ export async function allShoeSlugs() {
   const docs = await findShoes({}, 1000)
   return docs.map((doc) => doc.slug).filter(Boolean)
 }
+
+/** Photos from the media library by file name without extension, for the fixed photos on pages. */
+export const photosByName = cache(async (names: readonly string[]) => {
+  const { docs } = await (await payload()).find({
+    collection: 'media',
+    where: { filename: { in: names.map((name) => `${name}.jpg`) } },
+    depth: 0,
+    limit: names.length,
+    pagination: false,
+  })
+  const byName = new Map(docs.map((doc) => [doc.filename?.replace(/\.jpg$/, ''), doc]))
+  return (name: string) => byName.get(name)
+})

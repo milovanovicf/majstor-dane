@@ -59,7 +59,6 @@ export const home = {
    * workshop. [TODO: klijent bira crtež ili fotografiju]
    */
   heelVisual: 'drawing' as 'drawing' | 'photo',
-  heroPhotoNote: '[TODO: fotografija radionice]',
   madeToMeasure: [
     { title: 'Visina štikle', text: 'Recite koju visinu želite, ili vas posavetujemo.' },
     { title: 'Materijal i boja', text: 'Saten, velur, koža ili glitter, u boji koju izaberete.' },

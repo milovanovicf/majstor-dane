@@ -5,42 +5,66 @@ type Props = {
   sizes: string
   className?: string
   priority?: boolean
+  /** Zoom in slightly on hover; for product photos only. */
+  zoom?: boolean
+  /**
+   * `contain` shows the whole photo inside the frame instead of filling it. The frame then needs
+   * its own size (an aspect ratio or a height); the photo doesn't set it.
+   */
+  fit?: 'cover' | 'contain'
+  /** Which part of a cropped photo stays in view, as CSS object-position; wins over the focal point. */
+  position?: string
+  /** Replaces the alt text stored with the photo. */
+  alt?: string
 }
 
 /**
  * Serves the sizes Payload already generated on upload, so Vercel's image optimizer (billed per
- * image) isn't needed.
+ * image) isn't needed. `className` sizes the frame. With `zoom`, the photo grows slightly inside it
+ * when it, or the link around it (`group`), is hovered.
  */
-export function Photo({ image, sizes, className = '', priority = false }: Props) {
-  if (!image?.url) {
-    return <div className={`bg-line ${className}`} role="img" aria-label="Fotografija uskoro" />
-  }
+const zoomClass =
+  'transition-transform duration-500 ease-out group-hover:scale-[1.04] hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:hover:scale-100'
 
+/** The generated sizes as a srcset, and the file for browsers without srcset support. */
+export function sourcesOf(image: Media) {
   const variants = [image.sizes?.thumbnail, image.sizes?.card, image.sizes?.detail, image]
   const srcSet = variants
     .filter((variant) => variant?.url && variant.width)
     .map((variant) => `${variant!.url} ${variant!.width}w`)
     .join(', ')
-  const fallback = image.sizes?.card?.url ?? image.url
+  return { srcSet, fallback: image.sizes?.card?.url ?? image.url ?? '' }
+}
+
+export function Photo({ image, sizes, className = '', priority = false, zoom = false, fit = 'cover', position, alt }: Props) {
+  if (!image?.url) {
+    return <div className={`bg-line ${className}`} role="img" aria-label="Fotografija uskoro" />
+  }
+
+  const { srcSet, fallback } = sourcesOf(image)
 
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- see the comment above the component
-    <img
-      src={fallback}
-      srcSet={srcSet || undefined}
-      sizes={sizes}
-      alt={image.alt}
-      width={image.width ?? undefined}
-      height={image.height ?? undefined}
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
-      decoding="async"
-      className={`object-cover ${className}`}
-      style={
-        image.focalX != null && image.focalY != null
-          ? { objectPosition: `${image.focalX}% ${image.focalY}%` }
-          : undefined
-      }
-    />
+    <span className={`block overflow-hidden ${fit === 'contain' ? 'relative' : ''} ${className}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- see the comment above the component */}
+      <img
+        src={fallback}
+        srcSet={srcSet || undefined}
+        sizes={sizes}
+        alt={alt ?? image.alt}
+        width={image.width ?? undefined}
+        height={image.height ?? undefined}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        className={`block size-full ${fit === 'contain' ? 'absolute inset-0 object-contain' : 'object-cover'} ${zoom ? zoomClass : ''}`}
+        style={
+          position
+            ? { objectPosition: position }
+            : image.focalX != null && image.focalY != null
+              ? { objectPosition: `${image.focalX}% ${image.focalY}%` }
+              : undefined
+        }
+      />
+    </span>
   )
 }
