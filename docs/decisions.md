@@ -37,3 +37,12 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - **Images** use the sizes Payload makes on upload (`<img srcset>`), not `next/image`, so there are no Vercel image-optimization charges.
 - **Admin preview** (`/preview?id=…`) checks the Payload login cookie instead of a shared secret, then turns on Next.js draft mode.
 - **Unknown URLs** go to a catch-all route that returns the site's 404. M5 adds the redirect lookup there.
+
+## Milestone 4
+
+- **Inquiries are sent by email only, not saved.** No Inquiries collection, admin view or 24-month deletion job. This replaces the brief's Inquiries model; the workshop answers by phone and Viber anyway, and the site holds no personal data. The email to the workshop is sent before the success message shows; if Resend fails, the customer sees the phone, Viber and email instead. `Reply-To` is the customer's address, and the subject names the model and size.
+- **Photos go in the email as attachments**, never stored. The browser shrinks them to 1600px before upload (Vercel's 4.5 MB request limit, server-action limit set to 4 MB); the server re-encodes them with `sharp`, which also removes location data. At most 3.
+- **Anti-spam:** a hidden honeypot field and a minimum fill time. Bots get the success message and nothing is sent. No Turnstile and no rate limit until spam shows up; a rate limit would need storage we no longer have.
+- **Customer confirmation** is fixed text plus the model name, sent after the response (`after()`), so the form can't be used to send spam to other addresses. Its failure is only logged.
+- **Resend** through its HTTP API with `fetch`, no SDK. Without `RESEND_API_KEY` emails are printed to the console, except in Vercel production, where that would lose inquiries. Before launch the client's domain needs Resend's DNS records; until then tests use `onboarding@resend.dev`, which delivers only to the Resend account's own address.
+- **Map** on Kontakt is an OpenStreetMap embed, not Google Maps, which sets cookies the privacy page says we don't use.
