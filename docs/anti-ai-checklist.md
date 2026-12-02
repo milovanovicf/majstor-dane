@@ -36,6 +36,8 @@ Researched 2026-12-02. Sources at the bottom; numbers in brackets point to them.
 - [ ] No coloured accent stripe on cards. [2]
 - [ ] Fonts are not the generated-site defaults: Inter, Geist, Space Grotesk,
       Instrument Serif, Syne, Fraunces. [2][4][5][7]
+      *Exception: Fraunces was chosen deliberately on 2026-12-02 (weight 500,
+      soft, no italics); see `docs/decisions.md`.*
 - [ ] Type sizes come from a deliberate scale, not Tailwind's default steps
       used one after another. [1]
 - [ ] No decorative icon next to every heading; no Lucide "sparkles", no emoji in

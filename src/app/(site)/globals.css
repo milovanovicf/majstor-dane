@@ -2,30 +2,48 @@
 
 @theme {
   --color-*: initial;
-  --color-paper: #f5f1e8;
-  --color-ink: #2b2824;
-  --color-muted: #6b635a;
+  --color-paper: #f3eee4;
+  --color-card: #fbf8f2;
+  --color-ink: #2a2521;
+  --color-muted: #6d6359;
   --color-accent: #7a3b2a;
-  --color-line: #d9d1c3;
+  --color-line: #d6ccbb;
+  /* Fills: the primary button, the footer contact band, the phone bar's inquiry button. */
+  --color-sand: #dfd5cc;
   --color-white: #ffffff;
 
-  --font-sans: var(--font-source-sans), system-ui, sans-serif;
-  --font-serif: var(--font-literata), Georgia, serif;
+  /* Only these four families exist on the site. The logo is an image (public/logo.png). */
+  --font-*: initial;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-work-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-script: var(--font-great-vibes), var(--font-fraunces), serif;
 
-  /* 1.25 scale from an 18px body. */
+  /*
+   * The type scale. Use only these sizes. Headings are fluid between 390px and 1440px screens;
+   * body text moves only from 17px to 18px.
+   */
   --text-*: initial;
-  --text-sm: 0.9rem;
-  --text-sm--line-height: 1.45;
-  --text-base: 1.125rem;
-  --text-base--line-height: 1.6;
-  --text-lg: 1.4rem;
-  --text-lg--line-height: 1.4;
-  --text-xl: 1.75rem;
-  --text-xl--line-height: 1.25;
-  --text-2xl: 2.2rem;
-  --text-2xl--line-height: 1.15;
-  --text-3xl: 2.75rem;
-  --text-3xl--line-height: 1.1;
+  --text-display: clamp(2.75rem, 1.6rem + 4.2vw, 5.5rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.012em;
+  --text-h1: clamp(2.2rem, 1.65rem + 2.25vw, 3.5rem);
+  --text-h1--line-height: 1.07;
+  --text-h1--letter-spacing: -0.008em;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.45vw, 2.6rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.004em;
+  --text-h3: clamp(1.3rem, 1.2rem + 0.4vw, 1.55rem);
+  --text-h3--line-height: 1.2;
+  --text-body-lg: 1.25rem;
+  --text-body-lg--line-height: 1.55;
+  --text-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.09em;
 
   --radius-*: initial;
   --radius-sm: 2px;
@@ -35,22 +53,54 @@
   html {
     background: var(--color-paper);
     color: var(--color-ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
+    font-size: 100%;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Anchor links (#upit) land below the sticky header. */
+  html {
+    scroll-padding-top: 8rem;
+  }
+
+  @media (min-width: 64rem) {
+    html {
+      scroll-padding-top: 5.5rem;
+    }
+  }
+
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-weight: 500;
     text-wrap: balance;
+  }
+
+  /*
+   * Every heading, and anything else in the display face, uses one weight and one optical size,
+   * so the hero and the section headings read as the same font at different sizes.
+   */
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-variation-settings: 'opsz' 72;
+  }
+
+  p {
+    max-width: 65ch;
   }
 
   a {
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
   }
 
   a:hover {
@@ -92,6 +142,16 @@
     text-decoration: underline;
   }
 
+  /* The catalogue label: small mono caps above some section headings, model meta, counts. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    line-height: var(--text-label--line-height);
+    letter-spacing: var(--text-label--letter-spacing);
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
@@ -99,9 +159,9 @@
     min-height: 3rem;
     padding: 0 1.25rem;
     border-radius: var(--radius-sm);
-    background: var(--color-accent);
-    color: var(--color-white);
-    font-weight: 600;
+    background: var(--color-sand);
+    color: var(--color-ink);
+    font-weight: 500;
     text-decoration: none;
     transition: background-color 150ms;
   }
@@ -127,6 +187,7 @@
 
   .button:hover {
     background: var(--color-ink);
+    color: var(--color-paper);
   }
 
   .button-quiet {
@@ -139,4 +200,18 @@
     background: var(--color-ink);
     color: var(--color-paper);
   }
+}
+
+/*
+ * The script, used only for the home page's hero line (the logo is an image). Outside any layer
+ * so it wins over the heading weight and the size utilities' letter-spacing: script letters join,
+ * so they need none. Its lowercase is small, so font-size-adjust brings it to the x-height of
+ * the other faces.
+ */
+.font-script {
+  font-weight: 400;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+  font-size-adjust: 0.42;
+  line-height: 1.15;
 }
