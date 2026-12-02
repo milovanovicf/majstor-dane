@@ -13,7 +13,8 @@
     "payload": "NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "db:up": "docker compose up -d db"
+    "db:up": "docker compose up -d db",
+    "seed": "NODE_OPTIONS=--no-deprecation payload run src/seed.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

@@ -19,6 +19,8 @@ Open `/admin` and create the first user. The first user is always an admin.
 
 Without R2 variables, uploads are stored in `./media`.
 
+`pnpm seed` adds example categories and models with plain-colour placeholder photos, all marked `[Primer]`. It runs only against a localhost database that has no categories yet. To start over: `docker compose down -v`, then `pnpm db:up`.
+
 ## Database changes
 
 Locally, Payload pushes schema changes to the dev database automatically. Before merging a change to collections or fields:
