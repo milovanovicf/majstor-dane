@@ -70,6 +70,26 @@ export const measuring = {
   help: 'Ako niste sigurni, pozovite nas pa ćemo vas provesti kroz merenje.',
 } as const
 
+export const inquiry = {
+  // [TODO: za koliko dana radionica odgovara na upit]
+  replyTime: 'Javićemo vam se čim pogledamo upit. [TODO: rok za odgovor]',
+  /** Sent to the customer when they leave an email. Fixed text only, so the form can't be used to send spam. */
+  confirmation: (modelName: string | undefined) => ({
+    subject: modelName ? `Primili smo vaš upit za model ${modelName}` : 'Primili smo vaš upit',
+    text: [
+      'Dobar dan,',
+      '',
+      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se na način koji ste izabrali. [TODO: rok za odgovor]`,
+      '',
+      `Ako želite nešto da dodate, odgovorite na ovu poruku ili nas pozovite na ${contact.mobile.display}.`,
+      `Radno vreme: ${contact.hours.map((row) => `${row.days.toLowerCase()} ${row.time}`).join(', ')}.`,
+      '',
+      contact.name,
+      `${contact.street}, ${contact.city}`,
+    ].join('\n'),
+  }),
+}
+
 export const about = {
   paragraphs: [
     'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
@@ -87,15 +107,19 @@ export const privacy = {
     },
     {
       title: 'Koje podatke prikupljamo',
-      text: 'Kada pošaljete upit: ime, telefon, e-mail ako ga navedete, mere stopala, željeni model i poruku. Ne koristimo kolačiće za praćenje.',
+      text: 'Kada pošaljete upit: ime, telefon, e-mail ako ga navedete, mere stopala, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
     },
     {
       title: 'Zašto',
       text: 'Samo da bismo odgovorili na upit i dogovorili izradu obuće. Podatke ne prodajemo i ne dajemo drugima.',
     },
     {
+      title: 'Gde se čuvaju',
+      text: `Sajt ne čuva upite. Upit stiže kao e-poruka na ${contact.email}, a šalje se preko servisa Resend (Resend, Inc., SAD). [TODO: pravni pregled, prenos podataka van Srbije]`,
+    },
+    {
       title: 'Koliko dugo',
-      text: 'Upite brišemo ili anonimizujemo posle 24 meseca.',
+      text: 'E-poruke sa upitima brišemo posle 24 meseca. [TODO: potvrditi sa radionicom]',
     },
     {
       title: 'Vaša prava',
