@@ -8,7 +8,7 @@ import { contact, viberHref, whatsappHref } from '@/content/site'
 export function ContactBar() {
   const onModelPage = usePathname().startsWith('/modeli/')
   const inquiryHref = onModelPage ? '#upit' : '/kontakt#upit'
-  const item = 'flex min-h-14 items-center justify-center px-1 text-sm font-semibold no-underline'
+  const item = 'flex min-h-14 items-center justify-center px-1 text-small font-medium no-underline'
   return (
     <nav
       aria-label="Brz kontakt"
@@ -23,8 +23,8 @@ export function ContactBar() {
       <a href={whatsappHref} className={`${item} border-l border-line`}>
         WhatsApp
       </a>
-      <a href={inquiryHref} className={`${item} bg-accent text-white`}>
-        Pošalji upit
+      <a href={inquiryHref} className={`${item} bg-sand text-ink`}>
+        Pošaljite upit
       </a>
     </nav>
   )
