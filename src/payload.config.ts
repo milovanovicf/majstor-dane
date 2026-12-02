@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { rsLatin } from '@payloadcms/translations/languages/rsLatin'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -35,8 +36,17 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
+    // For now the photos live in Vercel Blob (free on the Hobby plan, no card); Vercel sets the
+    // token on the deployed site. Without it (local dev) uploads go to the local /media folder.
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN) && !process.env.S3_BUCKET,
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      alwaysInsertFields: true,
+      clientUploads: true,
+      collections: { media: { disablePayloadAccessControl: true } },
+    }),
+    // Cloudflare R2, for later: setting S3_BUCKET and the other S3_* variables switches to it.
     s3Storage({
-      // Without R2 credentials (local dev) uploads fall back to the local /media folder.
       enabled: Boolean(process.env.S3_BUCKET),
       alwaysInsertFields: true,
       clientUploads: true,
