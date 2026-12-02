@@ -8,6 +8,8 @@ export const contact = {
   name: 'Majstor Dane',
   street: 'Albanske spomenice 6',
   city: 'Beograd',
+  /** OpenStreetMap, building at Albanske spomenice 6. */
+  location: { lat: 44.81063, lon: 20.48051 },
   email: 'office@majstordane.com',
   landline: { display: '011 6 754 315', tel: '+381116754315' },
   mobile: { display: '063 77 33 971', tel: '+381637733971' },
