@@ -29,8 +29,8 @@ export default async function CategoryPage({ params }: Props) {
   const [children, shoes] = await Promise.all([subcategories(category.id), shoesIn(category)])
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10">
-      <nav aria-label="Putanja" className="mb-4 text-sm text-muted">
+    <div className="mx-auto max-w-[88rem] px-5 pt-12 lg:px-10 lg:pt-16">
+      <nav aria-label="Putanja" className="mb-4 text-small text-muted">
         <Link href="/katalog">Modeli</Link>
         {parent && (
           <>

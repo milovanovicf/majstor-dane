@@ -180,6 +180,9 @@ export interface Shoe {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Istaknut model je prikazan veći u listi modela i ima prednost na početnoj strani.
+   */
   featured?: boolean | null;
   /**
    * Manji broj se prikazuje ranije.

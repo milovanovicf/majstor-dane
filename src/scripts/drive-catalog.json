@@ -1,0 +1,1447 @@
+{
+ "categories": [
+  {
+   "name": "Ženske",
+   "slug": "zenske",
+   "children": [
+    {
+     "name": "Latino",
+     "slug": "zenske-latino"
+    },
+    {
+     "name": "Tango",
+     "slug": "zenske-tango"
+    },
+    {
+     "name": "Standard",
+     "slug": "zenske-standard"
+    },
+    {
+     "name": "Nastavničke",
+     "slug": "zenske-nastavnicke"
+    },
+    {
+     "name": "Venčanje",
+     "slug": "vencanje"
+    }
+   ]
+  },
+  {
+   "name": "Muške",
+   "slug": "muske",
+   "children": []
+  },
+  {
+   "name": "Baletske patike",
+   "slug": "baletske-patike",
+   "children": []
+  },
+  {
+   "name": "Džez patike",
+   "slug": "dzez-patike",
+   "children": []
+  },
+  {
+   "name": "Gimnastika",
+   "slug": "gimnastika",
+   "children": []
+  },
+  {
+   "name": "Mažoretkinje",
+   "slug": "mazoretkinje",
+   "children": []
+  }
+ ],
+ "models": [
+  {
+   "name": "Latino sandala, zlatni glitter",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-zlatni-glitter-1.jpg",
+     "source": "1705D5BF-564D-448F-98C7-57B029B773EF.jpg",
+     "width": 1440,
+     "height": 1800,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatni glitter, fotografija 1 od 4"
+    },
+    {
+     "file": "latino-sandala-zlatni-glitter-2.jpg",
+     "source": "a93dc27a-d3b3-439d-b88d-cf6f01dc542e.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatni glitter, fotografija 2 od 4"
+    },
+    {
+     "file": "latino-sandala-zlatni-glitter-3.jpg",
+     "source": "d655c316-d5b0-4ae0-8217-b5015d827f3e.jpg",
+     "width": 1240,
+     "height": 2016,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatni glitter, fotografija 3 od 4"
+    },
+    {
+     "file": "latino-sandala-zlatni-glitter-4.jpg",
+     "source": "eZy Watermark_26-01-2021_23-12-18.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatni glitter, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, crni velur sa zlatnim kaišem",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-crni-velur-sa-zlatnim-kaisem-1.jpg",
+     "source": "33e5db3b-7bc0-45c0-ab53-1e5750812a13.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, crni velur sa zlatnim kaišem, fotografija 1 od 3"
+    },
+    {
+     "file": "latino-sandala-crni-velur-sa-zlatnim-kaisem-2.jpg",
+     "source": "76b7b5f4-6c33-45fd-842f-272a5448953b.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, crni velur sa zlatnim kaišem, fotografija 2 od 3"
+    },
+    {
+     "file": "latino-sandala-crni-velur-sa-zlatnim-kaisem-3.jpg",
+     "source": "0288FADC-6613-4BE0-AA0E-4B0799D005E3.jpg",
+     "width": 875,
+     "height": 875,
+     "lowRes": true,
+     "alt": "Latino sandala, crni velur sa zlatnim kaišem, fotografija 3 od 3"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, bordo velur",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-bordo-velur-1.jpg",
+     "source": "1ea1c0d4-582d-4cf4-9dae-82c24797bc0a(1).jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, bordo velur, fotografija 1 od 2"
+    },
+    {
+     "file": "latino-sandala-bordo-velur-2.jpg",
+     "source": "1ea1c0d4-582d-4cf4-9dae-82c24797bc0a.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, bordo velur, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, karamel saten sa kristalima",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-karamel-saten-sa-kristalima-1.jpg",
+     "source": "34253cfe-178e-4825-b977-cfd13b6efde3.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, karamel saten sa kristalima, fotografija 1 od 4"
+    },
+    {
+     "file": "latino-sandala-karamel-saten-sa-kristalima-2.jpg",
+     "source": "4727545d-ccd7-4373-b737-bf5b75d6a84f.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, karamel saten sa kristalima, fotografija 2 od 4"
+    },
+    {
+     "file": "latino-sandala-karamel-saten-sa-kristalima-3.jpg",
+     "source": "a3584725-641c-40b8-be5c-6b48072ad79e.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, karamel saten sa kristalima, fotografija 3 od 4"
+    },
+    {
+     "file": "latino-sandala-karamel-saten-sa-kristalima-4.jpg",
+     "source": "eZy Watermark_15-03-2021_21-39-50.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, karamel saten sa kristalima, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, leopard",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-leopard-1.jpg",
+     "source": "99593a7d-be49-4b2e-bb1b-d2215a3477de.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, leopard, fotografija 1 od 3"
+    },
+    {
+     "file": "latino-sandala-leopard-2.jpg",
+     "source": "c267453c-0095-46a5-a264-17c0229b8abd.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, leopard, fotografija 2 od 3"
+    },
+    {
+     "file": "latino-sandala-leopard-3.jpg",
+     "source": "eZy Watermark_26-11-2021_20-10-52.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, leopard, fotografija 3 od 3"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, zlatna koža",
+   "category": "zenske-latino",
+   "featured": true,
+   "photos": [
+    {
+     "file": "latino-sandala-zlatna-koza-1.jpg",
+     "source": "IMG_1731.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 1 od 6"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-2.jpg",
+     "source": "IMG_1732.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 2 od 6"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-3.jpg",
+     "source": "IMG_1733.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 3 od 6"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-4.jpg",
+     "source": "IMG_1734.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 4 od 6"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-5.jpg",
+     "source": "IMG_1735.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 5 od 6"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-6.jpg",
+     "source": "IMG_1736.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, zlatna koža, fotografija 6 od 6"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, srebrni print",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-srebrni-print-1.jpg",
+     "source": "IMG_3325.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, srebrni print, fotografija 1 od 5"
+    },
+    {
+     "file": "latino-sandala-srebrni-print-2.jpg",
+     "source": "IMG_3326.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, srebrni print, fotografija 2 od 5"
+    },
+    {
+     "file": "latino-sandala-srebrni-print-3.jpg",
+     "source": "IMG_3328.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, srebrni print, fotografija 3 od 5"
+    },
+    {
+     "file": "latino-sandala-srebrni-print-4.jpg",
+     "source": "C27A75D6-6010-4AF3-A9C2-CE467C94E9F5.jpg",
+     "width": 1440,
+     "height": 1795,
+     "lowRes": false,
+     "alt": "Latino sandala, srebrni print, fotografija 4 od 5"
+    },
+    {
+     "file": "latino-sandala-srebrni-print-5.jpg",
+     "source": "IMG_3301.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Latino sandala, srebrni print, fotografija 5 od 5"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, mint",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-mint-1.jpg",
+     "source": "e6c6c036-4d3b-4c40-a166-69154cff2a3c.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, mint, fotografija 1 od 3"
+    },
+    {
+     "file": "latino-sandala-mint-2.jpg",
+     "source": "eZy Watermark_18-05-2021_16-25-10.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, mint, fotografija 2 od 3"
+    },
+    {
+     "file": "latino-sandala-mint-3.jpg",
+     "source": "220e06c9-7290-4d7d-bd97-f1fafca18bb1.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Latino sandala, mint, fotografija 3 od 3"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, roze saten",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-roze-saten-1.jpg",
+     "source": "IMG_0819.JPG",
+     "width": 1242,
+     "height": 1225,
+     "lowRes": true,
+     "alt": "Latino sandala, roze saten, fotografija 1 od 3"
+    },
+    {
+     "file": "latino-sandala-roze-saten-2.jpg",
+     "source": "IMG_0820.JPG",
+     "width": 1200,
+     "height": 1393,
+     "lowRes": true,
+     "alt": "Latino sandala, roze saten, fotografija 2 od 3"
+    },
+    {
+     "file": "latino-sandala-roze-saten-3.jpg",
+     "source": "IMG_6764.PNG",
+     "width": 1242,
+     "height": 1225,
+     "lowRes": true,
+     "alt": "Latino sandala, roze saten, fotografija 3 od 3"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, šampanj saten",
+   "category": "zenske-latino",
+   "featured": true,
+   "photos": [
+    {
+     "file": "latino-sandala-sampanj-saten-1.jpg",
+     "source": "IMG_1740.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 1 od 6"
+    },
+    {
+     "file": "latino-sandala-sampanj-saten-2.jpg",
+     "source": "IMG_1738.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 2 od 6"
+    },
+    {
+     "file": "latino-sandala-sampanj-saten-3.jpg",
+     "source": "IMG_1741.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 3 od 6"
+    },
+    {
+     "file": "latino-sandala-sampanj-saten-4.jpg",
+     "source": "IMG_1742.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 4 od 6"
+    },
+    {
+     "file": "latino-sandala-sampanj-saten-5.jpg",
+     "source": "IMG_1745.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 5 od 6"
+    },
+    {
+     "file": "latino-sandala-sampanj-saten-6.jpg",
+     "source": "IMG_1744.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Latino sandala, šampanj saten, fotografija 6 od 6"
+    }
+   ]
+  },
+  {
+   "name": "Latino sandala, zlatna koža i glitter",
+   "category": "zenske-latino",
+   "featured": false,
+   "photos": [
+    {
+     "file": "latino-sandala-zlatna-koza-i-glitter-1.jpg",
+     "source": "FullSizeRender.jpg",
+     "width": 1242,
+     "height": 1226,
+     "lowRes": true,
+     "alt": "Latino sandala, zlatna koža i glitter, fotografija 1 od 3"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-i-glitter-2.jpg",
+     "source": "IMG_9270.PNG",
+     "width": 1242,
+     "height": 1226,
+     "lowRes": true,
+     "alt": "Latino sandala, zlatna koža i glitter, fotografija 2 od 3"
+    },
+    {
+     "file": "latino-sandala-zlatna-koza-i-glitter-3.jpg",
+     "source": "9BEEAA19-1285-4471-AB76-89789BDA86F1.jpg",
+     "width": 1440,
+     "height": 1440,
+     "lowRes": true,
+     "alt": "Latino sandala, zlatna koža i glitter, fotografija 3 od 3"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala, crveni i crni velur",
+   "category": "zenske-tango",
+   "featured": true,
+   "photos": [
+    {
+     "file": "tango-sandala-crveni-i-crni-velur-1.jpg",
+     "source": "IMG_1442.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Tango sandala, crveni i crni velur, fotografija 1 od 5"
+    },
+    {
+     "file": "tango-sandala-crveni-i-crni-velur-2.jpg",
+     "source": "IMG_1443.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Tango sandala, crveni i crni velur, fotografija 2 od 5"
+    },
+    {
+     "file": "tango-sandala-crveni-i-crni-velur-3.jpg",
+     "source": "IMG_1444.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Tango sandala, crveni i crni velur, fotografija 3 od 5"
+    },
+    {
+     "file": "tango-sandala-crveni-i-crni-velur-4.jpg",
+     "source": "IMG_1445.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Tango sandala, crveni i crni velur, fotografija 4 od 5"
+    },
+    {
+     "file": "tango-sandala-crveni-i-crni-velur-5.jpg",
+     "source": "IMG_1441.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Tango sandala, crveni i crni velur, fotografija 5 od 5"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala, crno-crvena",
+   "category": "zenske-tango",
+   "featured": false,
+   "photos": [
+    {
+     "file": "tango-sandala-crno-crvena-1.jpg",
+     "source": "1756e5d2-6d0c-4f36-8c73-e1718f32db8c.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, crno-crvena, fotografija 1 od 2"
+    },
+    {
+     "file": "tango-sandala-crno-crvena-2.jpg",
+     "source": "eZy Watermark_26-03-2021_21-14-18.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, crno-crvena, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala sa T-kaišem, zlatni glitter",
+   "category": "zenske-tango",
+   "featured": false,
+   "photos": [
+    {
+     "file": "tango-sandala-sa-t-kaisem-zlatni-glitter-1.jpg",
+     "source": "28c63401-4a70-4022-8c91-1a60e848b35f.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala sa T-kaišem, zlatni glitter, fotografija 1 od 5"
+    },
+    {
+     "file": "tango-sandala-sa-t-kaisem-zlatni-glitter-2.jpg",
+     "source": "95663dee-bb58-45bb-b601-93c6f20a29b4.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala sa T-kaišem, zlatni glitter, fotografija 2 od 5"
+    },
+    {
+     "file": "tango-sandala-sa-t-kaisem-zlatni-glitter-3.jpg",
+     "source": "dd5c6187-a9f9-426b-b970-a7452a13d4e1.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala sa T-kaišem, zlatni glitter, fotografija 3 od 5"
+    },
+    {
+     "file": "tango-sandala-sa-t-kaisem-zlatni-glitter-4.jpg",
+     "source": "IMG_7612.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala sa T-kaišem, zlatni glitter, fotografija 4 od 5"
+    },
+    {
+     "file": "tango-sandala-sa-t-kaisem-zlatni-glitter-5.jpg",
+     "source": "6f93200a-acb4-4aaa-af7f-f6cef4c5bb15.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala sa T-kaišem, zlatni glitter, fotografija 5 od 5"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala, oker i crna",
+   "category": "zenske-tango",
+   "featured": false,
+   "photos": [
+    {
+     "file": "tango-sandala-oker-i-crna-1.jpg",
+     "source": "360830eb-727f-4f96-be76-48d31710b861.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, oker i crna, fotografija 1 od 2"
+    },
+    {
+     "file": "tango-sandala-oker-i-crna-2.jpg",
+     "source": "cc79d7a1-1158-4d98-8216-7aeaa392abc7(1).jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, oker i crna, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala, srebrna",
+   "category": "zenske-tango",
+   "featured": false,
+   "photos": [
+    {
+     "file": "tango-sandala-srebrna-1.jpg",
+     "source": "eZy Watermark_11-07-2021_15-02-07.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, srebrna, fotografija 1 od 2"
+    },
+    {
+     "file": "tango-sandala-srebrna-2.jpg",
+     "source": "eZy Watermark_11-07-2021_15-02-55.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, srebrna, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Tango sandala, roze saten sa svetlucavim kaišem",
+   "category": "zenske-tango",
+   "featured": false,
+   "photos": [
+    {
+     "file": "tango-sandala-roze-saten-sa-svetlucavim-kaisem-1.jpg",
+     "source": "439813a6-35cf-4de0-b845-5c6dee2d4416.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, roze saten sa svetlucavim kaišem, fotografija 1 od 5"
+    },
+    {
+     "file": "tango-sandala-roze-saten-sa-svetlucavim-kaisem-2.jpg",
+     "source": "30b785ce-78e1-4359-99e9-7a4ee7e60400.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, roze saten sa svetlucavim kaišem, fotografija 2 od 5"
+    },
+    {
+     "file": "tango-sandala-roze-saten-sa-svetlucavim-kaisem-3.jpg",
+     "source": "4ba6085e-6797-4aac-b35a-d9991d9258b4.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, roze saten sa svetlucavim kaišem, fotografija 3 od 5"
+    },
+    {
+     "file": "tango-sandala-roze-saten-sa-svetlucavim-kaisem-4.jpg",
+     "source": "aeaa816d-4b70-4f94-a0a2-3d10553ef2e0.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, roze saten sa svetlucavim kaišem, fotografija 4 od 5"
+    },
+    {
+     "file": "tango-sandala-roze-saten-sa-svetlucavim-kaisem-5.jpg",
+     "source": "e23b824d-ad3c-430c-8903-3ee58fd69c4d.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Tango sandala, roze saten sa svetlucavim kaišem, fotografija 5 od 5"
+    }
+   ]
+  },
+  {
+   "name": "Standard cipela, šampanj glitter",
+   "category": "zenske-standard",
+   "featured": false,
+   "photos": [
+    {
+     "file": "standard-cipela-sampanj-glitter-1.jpg",
+     "source": "748f0337-41a8-4d49-aeb8-74ffe4054ecd.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, šampanj glitter, fotografija 1 od 4"
+    },
+    {
+     "file": "standard-cipela-sampanj-glitter-2.jpg",
+     "source": "76426242-1be1-4485-99f4-2477dd98ec9d.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, šampanj glitter, fotografija 2 od 4"
+    },
+    {
+     "file": "standard-cipela-sampanj-glitter-3.jpg",
+     "source": "cebc8a7a-072f-4745-b53e-fc040ec6b5e4.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, šampanj glitter, fotografija 3 od 4"
+    },
+    {
+     "file": "standard-cipela-sampanj-glitter-4.jpg",
+     "source": "deb26f78-ab5d-4539-8d81-a98d5dc376e9.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, šampanj glitter, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Standard cipela, bordo velur sa čipkom",
+   "category": "zenske-standard",
+   "featured": false,
+   "photos": [
+    {
+     "file": "standard-cipela-bordo-velur-sa-cipkom-1.jpg",
+     "source": "eZy Watermark_02-03-2021_21-03-16.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, bordo velur sa čipkom, fotografija 1 od 2"
+    },
+    {
+     "file": "standard-cipela-bordo-velur-sa-cipkom-2.jpg",
+     "source": "eZy Watermark_02-03-2021_21-03-55.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Standard cipela, bordo velur sa čipkom, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Nastavnička cipela, bež",
+   "category": "zenske-nastavnicke",
+   "featured": false,
+   "photos": [
+    {
+     "file": "nastavnicka-cipela-bez-1.jpg",
+     "source": "2a5bb689-0814-423e-a14e-0921f46eddfe(1).jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, bež, fotografija 1 od 4"
+    },
+    {
+     "file": "nastavnicka-cipela-bez-2.jpg",
+     "source": "362d5a11-b773-4249-8f75-b069f08ca1ce(1).jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, bež, fotografija 2 od 4"
+    },
+    {
+     "file": "nastavnicka-cipela-bez-3.jpg",
+     "source": "eZy Watermark_03-04-2021_17-57-29.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, bež, fotografija 3 od 4"
+    },
+    {
+     "file": "nastavnicka-cipela-bez-4.jpg",
+     "source": "eZy Watermark_03-04-2021_17-58-10.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, bež, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Nastavnička cipela, crna sa glitterom",
+   "category": "zenske-nastavnicke",
+   "featured": false,
+   "photos": [
+    {
+     "file": "nastavnicka-cipela-crna-sa-glitterom-1.jpg",
+     "source": "d20617ed-283e-4f3c-95bf-c1cafd93e640.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, crna sa glitterom, fotografija 1 od 2"
+    },
+    {
+     "file": "nastavnicka-cipela-crna-sa-glitterom-2.jpg",
+     "source": "7379d044-d5ff-4a64-b493-d8601d8d47d6.jpg",
+     "width": 900,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Nastavnička cipela, crna sa glitterom, fotografija 2 od 2"
+    }
+   ]
+  },
+  {
+   "name": "Venčana sandala sa biserima",
+   "category": "vencanje",
+   "featured": true,
+   "photos": [
+    {
+     "file": "vencana-sandala-sa-biserima-1.jpg",
+     "source": "IMG_3960.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 1 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-2.jpg",
+     "source": "IMG_3961.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 2 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-3.jpg",
+     "source": "IMG_3962.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 3 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-4.jpg",
+     "source": "IMG_3964.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 4 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-5.jpg",
+     "source": "IMG_3965.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 5 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-6.jpg",
+     "source": "IMG_3967.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 6 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-biserima-7.jpg",
+     "source": "3204a8b2-11b4-4741-a36f-ab07f9e8162c.jpg",
+     "width": 1080,
+     "height": 1920,
+     "lowRes": false,
+     "alt": "Venčana sandala sa biserima, fotografija 7 od 7"
+    }
+   ]
+  },
+  {
+   "name": "Venčana sandala sa mašnom",
+   "category": "vencanje",
+   "featured": true,
+   "photos": [
+    {
+     "file": "vencana-sandala-sa-masnom-1.jpg",
+     "source": "IMG_3976.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 1 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-2.jpg",
+     "source": "IMG_3978.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 2 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-3.jpg",
+     "source": "IMG_3980.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 3 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-4.jpg",
+     "source": "IMG_3981.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 4 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-5.jpg",
+     "source": "IMG_3982.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 5 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-6.jpg",
+     "source": "IMG_3989.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 6 od 7"
+    },
+    {
+     "file": "vencana-sandala-sa-masnom-7.jpg",
+     "source": "IMG_3990.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Venčana sandala sa mašnom, fotografija 7 od 7"
+    }
+   ]
+  },
+  {
+   "name": "Muška plesna cipela, crna koža",
+   "category": "muske",
+   "featured": false,
+   "photos": [
+    {
+     "file": "muska-plesna-cipela-crna-koza-1.jpg",
+     "source": "db0a53b5-be78-45cf-9ffe-49a1ee2e0215.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Muška plesna cipela, crna koža, fotografija 1 od 4"
+    },
+    {
+     "file": "muska-plesna-cipela-crna-koza-2.jpg",
+     "source": "eZy Watermark_14-02-2021_18-47-18.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Muška plesna cipela, crna koža, fotografija 2 od 4"
+    },
+    {
+     "file": "muska-plesna-cipela-crna-koza-3.jpg",
+     "source": "eZy Watermark_14-02-2021_18-46-26.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Muška plesna cipela, crna koža, fotografija 3 od 4"
+    },
+    {
+     "file": "muska-plesna-cipela-crna-koza-4.jpg",
+     "source": "91615ee9-f5f7-4d01-8714-60a3b0b385a7.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Muška plesna cipela, crna koža, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Baletske patike",
+   "category": "baletske-patike",
+   "featured": true,
+   "photos": [
+    {
+     "file": "baletske-patike-1.jpg",
+     "source": "IMG_5542.JPG",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 1 od 6"
+    },
+    {
+     "file": "baletske-patike-2.jpg",
+     "source": "IMG_5540.JPG",
+     "width": 3024,
+     "height": 2422,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 2 od 6"
+    },
+    {
+     "file": "baletske-patike-3.jpg",
+     "source": "IMG_5544.JPG",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 3 od 6"
+    },
+    {
+     "file": "baletske-patike-4.jpg",
+     "source": "IMG_7227.jpg",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 4 od 6"
+    },
+    {
+     "file": "baletske-patike-5.jpg",
+     "source": "7C7C2297-5A76-4ED6-BCB4-76A593BFF09F.jpg",
+     "width": 1242,
+     "height": 2208,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 5 od 6"
+    },
+    {
+     "file": "baletske-patike-6.jpg",
+     "source": "IMG_5545.JPG",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Baletske patike, fotografija 6 od 6"
+    }
+   ]
+  },
+  {
+   "name": "Džez patike, crne",
+   "category": "dzez-patike",
+   "featured": false,
+   "photos": [
+    {
+     "file": "dzez-patike-crne-1.jpg",
+     "source": "IMG_5534.HEIC",
+     "width": 2472,
+     "height": 1914,
+     "lowRes": false,
+     "alt": "Džez patike, crne, fotografija 1 od 4"
+    },
+    {
+     "file": "dzez-patike-crne-2.jpg",
+     "source": "IMG_5535.jpg",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Džez patike, crne, fotografija 2 od 4"
+    },
+    {
+     "file": "dzez-patike-crne-3.jpg",
+     "source": "IMG_5527.HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Džez patike, crne, fotografija 3 od 4"
+    },
+    {
+     "file": "dzez-patike-crne-4.jpg",
+     "source": "eZy Watermark_02-02-2021_12-39-03.jpg",
+     "width": 1600,
+     "height": 1239,
+     "lowRes": false,
+     "alt": "Džez patike, crne, fotografija 4 od 4"
+    }
+   ]
+  },
+  {
+   "name": "Polupatike za gimnastiku",
+   "category": "gimnastika",
+   "featured": true,
+   "photos": [
+    {
+     "file": "polupatike-za-gimnastiku-1.jpg",
+     "source": "IMG_1710.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 1 od 6"
+    },
+    {
+     "file": "polupatike-za-gimnastiku-2.jpg",
+     "source": "eZy Watermark_05-03-2021_21-26-54.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 2 od 6"
+    },
+    {
+     "file": "polupatike-za-gimnastiku-3.jpg",
+     "source": "eZy Watermark_05-03-2021_21-28-28.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 3 od 6"
+    },
+    {
+     "file": "polupatike-za-gimnastiku-4.jpg",
+     "source": "eZy Watermark_05-03-2021_21-29-30.jpg",
+     "width": 1200,
+     "height": 1600,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 4 od 6"
+    },
+    {
+     "file": "polupatike-za-gimnastiku-5.jpg",
+     "source": "eZy Watermark_05-03-2021_21-30-20.jpg",
+     "width": 1600,
+     "height": 1290,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 5 od 6"
+    },
+    {
+     "file": "polupatike-za-gimnastiku-6.jpg",
+     "source": "IMG_1701.HEIC",
+     "width": 3024,
+     "height": 4032,
+     "lowRes": false,
+     "alt": "Polupatike za gimnastiku, fotografija 6 od 6"
+    }
+   ]
+  },
+  {
+   "name": "Čizme za mažoretkinje",
+   "category": "mazoretkinje",
+   "featured": true,
+   "photos": [
+    {
+     "file": "cizme-za-mazoretkinje-1.jpg",
+     "source": "IMG_3301(1).HEIC",
+     "width": 4032,
+     "height": 3024,
+     "lowRes": false,
+     "alt": "Čizme za mažoretkinje, fotografija 1 od 3"
+    },
+    {
+     "file": "cizme-za-mazoretkinje-2.jpg",
+     "source": "IMG_3227.jpg",
+     "width": 3024,
+     "height": 3848,
+     "lowRes": false,
+     "alt": "Čizme za mažoretkinje, fotografija 2 od 3"
+    },
+    {
+     "file": "cizme-za-mazoretkinje-3.jpg",
+     "source": "A46BF649-3004-4B6D-B603-508A8C0D125D.jpg",
+     "width": 1200,
+     "height": 1500,
+     "lowRes": true,
+     "alt": "Čizme za mažoretkinje, fotografija 3 od 3"
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "file": "radionica-delovi-gornjista.jpg",
+   "source": "09C9A86A-403E-4E7B-BD0D-356B274688D0.jpg",
+   "width": 1242,
+   "height": 2208,
+   "lowRes": false,
+   "alt": "Isečeni delovi gornjišta pored šivaće mašine u radionici"
+  },
+  {
+   "file": "radionica-saten-na-kalupu.jpg",
+   "source": "IMG_2153.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Crveni saten navučen na kalup tokom izrade"
+  },
+  {
+   "file": "radionica-potpetice.jpg",
+   "source": "IMG_3277.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Drvene potpetice i kalupi na radnom stolu"
+  },
+  {
+   "file": "radionica-baletanke-na-polici.jpg",
+   "source": "IMG_3295.HEIC",
+   "width": 3024,
+   "height": 4032,
+   "lowRes": false,
+   "alt": "Baletske patike na kalupima, na polici u radionici"
+  },
+  {
+   "file": "radionica-gotove-sandale.jpg",
+   "source": "IMG_5572.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Gomila gotovih plesnih sandala u radionici"
+  },
+  {
+   "file": "radionica-potpetice-na-kamenu.jpg",
+   "source": "IMG_5712.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Presvučene potpetice na kamenoj ploči"
+  },
+  {
+   "file": "radionica-alat-i-sandala.jpg",
+   "source": "IMG_8638.jpg",
+   "width": 3024,
+   "height": 4032,
+   "lowRes": false,
+   "alt": "Kliješta i alat za obuću oko jedne bronzane sandale"
+  },
+  {
+   "file": "radionica-djonovi.jpg",
+   "source": "IMG_8688.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Đonovi i uloške složeni na radnom stolu"
+  },
+  {
+   "file": "radionica-ruke-majstora.jpg",
+   "source": "IMG_8792.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Majstorove ruke oblikuju srebrnu sandalu na kolenu"
+  },
+  {
+   "file": "radionica-majstor-u-kecelji.jpg",
+   "source": "IMG_8789.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Majstor u plavoj kecelji radi na sandali"
+  },
+  {
+   "file": "radionica-djon-u-rukama.jpg",
+   "source": "IMG_8795.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Majstor drži đon i proverava oblik"
+  },
+  {
+   "file": "radionica-brusenje.jpg",
+   "source": "IMG_8797.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Brušenje ivice đona na mašini"
+  },
+  {
+   "file": "radionica-nozevi-za-isecanje.jpg",
+   "source": "IMG_8800.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Čelični noževi za isecanje delova sandale"
+  },
+  {
+   "file": "radionica-plavi-nozevi.jpg",
+   "source": "IMG_8801.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Plavi noževi za isecanje kaiševa, poređani na stolu"
+  },
+  {
+   "file": "radionica-koza-u-rukama.jpg",
+   "source": "IMG_8804.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Ruke savijaju crnu kožu preko kalupa"
+  },
+  {
+   "file": "radionica-kristali.jpg",
+   "source": "IMG_8807.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Lepljenje kristala na crnu satensku petu"
+  },
+  {
+   "file": "radionica-kristali-2.jpg",
+   "source": "IMG_8809.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Crna sandala sa kristalima i posuda sa kristalima"
+  },
+  {
+   "file": "radionica-iseceni-delovi.jpg",
+   "source": "IMG_8922.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Složeni isečeni delovi od bež materijala"
+  },
+  {
+   "file": "radionica-sklapanje.jpg",
+   "source": "IMG_8987.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Sklapanje bež sandala na radnom stolu"
+  },
+  {
+   "file": "radionica-gornjista-u-nizu.jpg",
+   "source": "IMG_9626.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Gornjišta navučena na kalupe, poređana u nizu"
+  },
+  {
+   "file": "radionica-gornjista-u-nizu-2.jpg",
+   "source": "IMG_9627.HEIC",
+   "width": 3024,
+   "height": 4032,
+   "lowRes": false,
+   "alt": "Gornjišta na kalupima pre lepljenja đona"
+  },
+  {
+   "file": "detalj-znak-u-cipeli.jpg",
+   "source": "36071F44-A488-4A40-9815-22C66582F612.jpg",
+   "width": 1080,
+   "height": 721,
+   "lowRes": true,
+   "alt": "Utisnut znak Majstor Dane u unutrašnjosti cipele"
+  },
+  {
+   "file": "detalj-zlatni-znak.jpg",
+   "source": "IMG_3002.PNG",
+   "width": 1242,
+   "height": 1215,
+   "lowRes": true,
+   "alt": "Zlatni utisnut znak sa balerinom na ulošku"
+  },
+  {
+   "file": "detalj-ulosci-sa-znakom.jpg",
+   "source": "97A38BD9-5492-4749-BC3B-8C723461D2A7(1).jpg",
+   "width": 1440,
+   "height": 1440,
+   "lowRes": true,
+   "alt": "Zlatni ulošci sa znakom radionice u paru sandala"
+  },
+  {
+   "file": "novinski-clanak.jpg",
+   "source": "IMG_7228.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Novinski članak o radionici „Dva majstora za tri kontinenta\""
+  },
+  {
+   "file": "iza-scene-plesacice.jpg",
+   "source": "81f49a5b-4112-4301-9f9a-45d95db40d15.jpg",
+   "width": 1200,
+   "height": 1600,
+   "lowRes": false,
+   "alt": "Plesačice iza scene pred nastup, crno-belo"
+  },
+  {
+   "file": "plesacica-srebrne-sandale.jpg",
+   "source": "IMG_7977.HEIC",
+   "width": 4032,
+   "height": 3024,
+   "lowRes": false,
+   "alt": "Plesačica u srebrnim sandalama na parketu"
+  },
+  {
+   "file": "plesacica-bela-sandala.jpg",
+   "source": "IMG_4420.HEIC",
+   "width": 3024,
+   "height": 4032,
+   "lowRes": false,
+   "alt": "Stopalo u beloj sandali na belom satenu"
+  },
+  {
+   "file": "mlada-ispred-zgrade.jpg",
+   "source": "854103DE-FB80-4A73-AC11-814B2DA050A2.jpg",
+   "width": 1440,
+   "height": 1789,
+   "lowRes": false,
+   "alt": "Mlada u venčanici ispred stare zgrade i starog automobila"
+  },
+  {
+   "file": "mlada-buket-cipele.jpg",
+   "source": "BAN_1947.jpeg",
+   "width": 4512,
+   "height": 3008,
+   "lowRes": false,
+   "alt": "Mlada sa buketom, vidi se bela sandala ispod venčanice"
+  },
+  {
+   "file": "vencanje-buket-sandale.jpg",
+   "source": "IMG_1140.JPG",
+   "width": 4948,
+   "height": 3303,
+   "lowRes": false,
+   "alt": "Bele sandale pored venčanog buketa i parfema"
+  },
+  {
+   "file": "vencanje-sandale-buket-2.jpg",
+   "source": "IMG_1197.JPG",
+   "width": 1066,
+   "height": 1600,
+   "lowRes": false,
+   "alt": "Venčane sandale i buket ruža"
+  },
+  {
+   "file": "vencanje-sandale-terasa.jpg",
+   "source": "7ceb9481-003b-47d3-b8cf-b08353bb06d3.jpg",
+   "width": 1600,
+   "height": 1067,
+   "lowRes": false,
+   "alt": "Bele venčane cipele na ogradi terase"
+  },
+  {
+   "file": "vencanje-srebrna-sandala.jpg",
+   "source": "E2319E87-86C6-4E33-BAC3-45133AD75283.jpg",
+   "width": 1170,
+   "height": 1754,
+   "lowRes": false,
+   "alt": "Srebrna sandala na tilu venčanice"
+  },
+  {
+   "file": "sandale-na-lampi.jpg",
+   "source": "IMG_6439.JPG",
+   "width": 3322,
+   "height": 4983,
+   "lowRes": false,
+   "alt": "Plesne sandale okačene o zidnu lampu"
+  },
+  {
+   "file": "sandale-na-lampi-cb.jpg",
+   "source": "IMG_6520.JPG",
+   "width": 3301,
+   "height": 4951,
+   "lowRes": false,
+   "alt": "Plesne sandale okačene o zidnu lampu, crno-belo"
+  },
+  {
+   "file": "vencanje-obuvanje.jpg",
+   "source": "IMG_7548.PNG",
+   "width": 1170,
+   "height": 2532,
+   "lowRes": false,
+   "alt": "Mladi obuvaju bele sandale pred venčanje"
+  }
+ ]
+}

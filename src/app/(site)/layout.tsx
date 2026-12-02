@@ -5,7 +5,7 @@ import { ContactBar } from '@/components/ContactBar'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 
-import { sans, serif } from './fonts'
+import { body, display, mono, script } from './fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="sr-Latn" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="sr-Latn" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable}`}>
       <body className="min-h-screen">
         <a href="#sadrzaj" className="sr-only focus:not-sr-only focus:absolute focus:p-3">
           Preskoči na sadržaj

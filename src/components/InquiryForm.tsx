@@ -5,7 +5,6 @@ import { type FormEvent, type ReactNode, startTransition, useActionState, useEff
 
 import { contact, inquiry as copy, viberHref } from '@/content/site'
 import {
-  contactMethods,
   type InquiryField,
   MAX_PHOTOS,
   MAX_PHOTOS_BYTES,
@@ -15,10 +14,8 @@ import { shrinkImage } from '@/lib/inquiry/shrinkImage'
 
 type Props = {
   /** Omit for a general inquiry. */
-  shoe?: { id: number; name: string; heelHeights?: string[] | null; materials?: string[] | null }
+  shoe?: { id: number; name: string }
 }
-
-const UNSURE = 'Ne znam još, posavetujte me'
 
 function Field({
   name,
@@ -37,17 +34,17 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={`upit-${name}`} className="block font-semibold">
+      <label htmlFor={`upit-${name}`} className="block font-medium">
         {label}
       </label>
       {hint && (
-        <p id={`upit-${name}-hint`} className="text-sm text-muted">
+        <p id={`upit-${name}-hint`} className="text-small text-muted">
           {hint}
         </p>
       )}
       <div className="mt-1.5">{children}</div>
       {error && (
-        <p id={`upit-${name}-error`} className="mt-1 text-sm font-semibold text-accent">
+        <p id={`upit-${name}-error`} className="mt-1 text-small font-medium text-accent">
           {error}
         </p>
       )}
@@ -64,18 +61,6 @@ function control(name: InquiryField, error: string | undefined, hasHint = false)
     'aria-invalid': error ? true : undefined,
     'aria-describedby': describedBy || undefined,
   } as const
-}
-
-function OptionSelect({ name, values, error }: { name: 'heelHeight' | 'material'; values: string[]; error?: string }) {
-  return (
-    <select {...control(name, error)} className="field-input" defaultValue="">
-      <option value="">Izaberite</option>
-      {values.map((value) => (
-        <option key={value}>{value}</option>
-      ))}
-      <option>{UNSURE}</option>
-    </select>
-  )
 }
 
 export function InquiryForm({ shoe }: Props) {
@@ -128,18 +113,15 @@ export function InquiryForm({ shoe }: Props) {
   if (state.status === 'sent') {
     return (
       <div ref={resultRef} tabIndex={-1} role="status" className="border border-line bg-white p-5 sm:p-7">
-        <p className="font-serif text-lg">Upit je poslat. Hvala.</p>
+        <p className="font-display font-medium text-h3">Upit je poslat. Hvala.</p>
         <p className="mt-2">{copy.replyTime}</p>
         <p className="mt-2 text-muted">
-          Ako ste naveli e-mail, poslali smo vam potvrdu. Hitno? Pozovite{' '}
+          Poslali smo vam potvrdu na e-mail. Hitno? Pozovite{' '}
           <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>.
         </p>
       </div>
     )
   }
-
-  const heelHeights = shoe?.heelHeights ?? []
-  const materials = shoe?.materials ?? []
 
   return (
     <form
@@ -152,7 +134,7 @@ export function InquiryForm({ shoe }: Props) {
     >
       <div id="upit-rezultat" ref={resultRef} tabIndex={-1} aria-live="polite">
         {state.status === 'invalid' && (
-          <p className="mb-6 border-l-4 border-accent pl-3 font-semibold">Proverite označena polja.</p>
+          <p className="mb-6 border-l-4 border-accent pl-3 font-medium">Proverite označena polja.</p>
         )}
         {state.status === 'failed' && (
           <p className="mb-6 border-l-4 border-accent pl-3">
@@ -172,79 +154,42 @@ export function InquiryForm({ shoe }: Props) {
       </div>
 
       <fieldset>
-        <legend className="font-serif text-lg">Vaši podaci</legend>
+        <legend className="font-display font-medium text-h3">Vaši podaci</legend>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
           <Field name="name" label="Ime i prezime" error={errors.name} className="sm:col-span-2">
             <input {...control('name', errors.name)} type="text" autoComplete="name" required className="field-input" />
           </Field>
-          <Field name="phone" label="Telefon" error={errors.phone}>
-            <input {...control('phone', errors.phone)} type="tel" autoComplete="tel" required className="field-input" />
+          <Field name="email" label="E-mail" error={errors.email}>
+            <input {...control('email', errors.email)} type="email" autoComplete="email" required className="field-input" />
           </Field>
-          <Field name="email" label="E-mail (nije obavezno)" error={errors.email}>
-            <input {...control('email', errors.email)} type="email" autoComplete="email" className="field-input" />
-          </Field>
-        </div>
-        <fieldset className="mt-5" aria-describedby={errors.contactMethod ? 'upit-contactMethod-error' : undefined}>
-          <legend className="font-semibold">Kako da vam se javimo?</legend>
-          <div className="mt-1.5 flex flex-wrap gap-x-6 gap-y-1">
-            {Object.entries(contactMethods).map(([value, label]) => (
-              <label key={value} className="flex min-h-11 items-center gap-2">
-                <input type="radio" name="contactMethod" value={value} defaultChecked={value === 'phone'} className="size-5 accent-accent" />
-                {label}
-              </label>
-            ))}
-          </div>
-          {errors.contactMethod && (
-            <p id="upit-contactMethod-error" className="mt-1 text-sm font-semibold text-accent">
-              {errors.contactMethod}
-            </p>
-          )}
-        </fieldset>
-      </fieldset>
-
-      <fieldset className="mt-8 border-t border-line pt-6">
-        <legend className="float-left w-full font-serif text-lg">{shoe ? 'Mere i želje' : 'Mere, ako ih znate'}</legend>
-        <p className="clear-left pt-1 text-sm text-muted">
-          Ništa od ovoga nije obavezno. <Link href="/kako-naruciti#merenje">Kako se meri stopalo</Link>
-        </p>
-        <div className="mt-4 grid grid-cols-2 gap-5 sm:grid-cols-3">
-          <Field name="size" label="Broj (EU)" error={errors.size}>
-            <input {...control('size', errors.size)} type="text" inputMode="decimal" className="field-input" />
-          </Field>
-          <Field name="footLength" label="Dužina stopala, cm" error={errors.footLength}>
-            <input {...control('footLength', errors.footLength)} type="text" inputMode="decimal" className="field-input" />
-          </Field>
-          <Field name="footWidth" label="Širina stopala, cm" error={errors.footWidth}>
-            <input {...control('footWidth', errors.footWidth)} type="text" inputMode="decimal" className="field-input" />
-          </Field>
-          <Field name="heelHeight" label="Visina štikle" error={errors.heelHeight}>
-            {heelHeights.length ? (
-              <OptionSelect name="heelHeight" values={heelHeights} error={errors.heelHeight} />
-            ) : (
-              <input {...control('heelHeight', errors.heelHeight)} type="text" className="field-input" />
-            )}
-          </Field>
-          <Field name="material" label="Materijal i boja" error={errors.material} className="col-span-2 sm:col-span-1">
-            {materials.length ? (
-              <OptionSelect name="material" values={materials} error={errors.material} />
-            ) : (
-              <input {...control('material', errors.material)} type="text" className="field-input" />
-            )}
-          </Field>
-          <Field name="neededBy" label="Potrebno do" error={errors.neededBy} className="col-span-2 sm:col-span-1">
-            <input {...control('neededBy', errors.neededBy)} type="date" className="field-input" />
+          <Field name="phone" label="Telefon (nije obavezno)" error={errors.phone}>
+            <input {...control('phone', errors.phone)} type="tel" autoComplete="tel" className="field-input" />
           </Field>
         </div>
       </fieldset>
 
       <div className="mt-8 grid gap-5 border-t border-line pt-6">
-        <Field name="message" label={shoe ? 'Poruka (nije obavezno)' : 'Šta vam treba?'} error={errors.message}>
-          <textarea {...control('message', errors.message)} rows={5} required={!shoe} className="field-input py-2" />
+        <Field name="model" label={shoe ? 'Model' : 'Model (nije obavezno)'} error={errors.model}>
+          <input
+            {...control('model', errors.model)}
+            type="text"
+            defaultValue={shoe?.name}
+            readOnly={Boolean(shoe)}
+            className={`field-input ${shoe ? 'bg-paper' : ''}`}
+          />
+        </Field>
+        <Field
+          name="message"
+          label={shoe ? 'Vaše pitanje (nije obavezno)' : 'Vaše pitanje'}
+          hint="Npr. za koju priliku su vam cipele, šta vas zanima o modelu ili kada biste mogli da dođete."
+          error={errors.message}
+        >
+          <textarea {...control('message', errors.message, true)} rows={5} required={!shoe} className="field-input py-2" />
         </Field>
         <Field
           name="photos"
           label="Fotografije (nije obavezno)"
-          hint={`Do ${MAX_PHOTOS}, npr. ocrtano stopalo ili model koji vam se dopada.`}
+          hint={`Do ${MAX_PHOTOS}, npr. model ili ukras koji vam se dopada.`}
           error={errors.photos}
         >
           {/* The browser's own file button shows the phone's language; this one is always Serbian. */}
@@ -263,7 +208,7 @@ export function InquiryForm({ shoe }: Props) {
             {photoNames.length ? 'Izaberite druge' : 'Izaberite fotografije'}
           </label>
           {photoNames.length > 0 && (
-            <ul className="mt-2 text-sm text-muted">
+            <ul className="mt-2 text-small text-muted">
               {photoNames.map((name) => (
                 <li key={name} className="break-all">
                   {name}
@@ -288,7 +233,7 @@ export function InquiryForm({ shoe }: Props) {
             </span>
           </label>
           {errors.consent && (
-            <p id="upit-consent-error" className="mt-1 text-sm font-semibold text-accent">
+            <p id="upit-consent-error" className="mt-1 text-small font-medium text-accent">
               {errors.consent}
             </p>
           )}
@@ -296,7 +241,7 @@ export function InquiryForm({ shoe }: Props) {
       </div>
 
       <button type="submit" disabled={busy} className="button mt-8 w-full sm:w-auto">
-        {preparing ? 'Pripremam fotografije…' : sending ? 'Šaljem…' : 'Pošalji upit'}
+        {preparing ? 'Pripremam fotografije…' : sending ? 'Šaljem…' : 'Pošaljite upit'}
       </button>
     </form>
   )

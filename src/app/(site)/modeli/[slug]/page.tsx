@@ -32,7 +32,7 @@ function OptionList({ title, values }: { title: string; values: string[] | null 
   if (!values?.length) return null
   return (
     <div>
-      <dt className="text-sm text-muted">{title}</dt>
+      <dt className="text-small text-muted">{title}</dt>
       <dd>{values.join(', ')}</dd>
     </div>
   )
@@ -48,9 +48,9 @@ export default async function ShoePage({ params }: Props) {
   const price = formatPrice(shoe.priceFrom)
 
   return (
-    <article className="mx-auto max-w-6xl px-5 pt-8">
+    <article className="mx-auto max-w-[88rem] px-5 pt-10 lg:px-10 lg:pt-14">
       {preview && (
-        <p className="mb-6 border border-accent p-3 text-sm">
+        <p className="mb-6 border border-accent p-3 text-small">
           Pregled nacrta: ovako će stranica izgledati posle objave. <Link href="/preview/exit" prefetch={false}>Izađi iz pregleda</Link>
         </p>
       )}
@@ -60,15 +60,15 @@ export default async function ShoePage({ params }: Props) {
 
         <div className="lg:pt-2">
           {category && (
-            <p className="text-sm text-muted">
+            <p className="text-small text-muted">
               <Link href={`/katalog/${category.slug}`}>{category.name}</Link>
             </p>
           )}
-          <h1 className="mt-1 text-2xl lg:text-3xl">{shoe.name}</h1>
+          <h1 className="mt-1 text-h1">{shoe.name}</h1>
           {price && (
-            <p className="mt-3 text-lg">
+            <p className="mt-3 text-body-lg">
               od {price}
-              {shoe.priceNote && <span className="block text-base text-muted">{shoe.priceNote}</span>}
+              {shoe.priceNote && <span className="block text-body text-muted">{shoe.priceNote}</span>}
             </p>
           )}
           {shoe.shortDescription && <p className="mt-4">{shoe.shortDescription}</p>}
@@ -77,17 +77,17 @@ export default async function ShoePage({ params }: Props) {
             <OptionList title="Visina štikle" values={shoe.heelHeights} />
             <OptionList title="Materijali i boje" values={shoe.materials} />
             <div>
-              <dt className="text-sm text-muted">Izrada</dt>
-              <dd>Po meri vašeg stopala. [TODO: rok izrade od klijenta]</dd>
+              <dt className="text-small text-muted">Izrada</dt>
+              <dd>Po meri: mere uzimamo u radionici. [TODO: rok izrade od klijenta]</dd>
             </div>
           </dl>
 
           <p className="mt-6 flex flex-wrap gap-3">
             <a href="#upit" className="button">
-              Pošalji upit za ovaj model
+              Pošaljite upit
             </a>
-            <a href={viberHref} className="button button-quiet">
-              Viber
+            <a href={`tel:${contact.mobile.tel}`} className="button button-quiet">
+              Dogovorite dolazak
             </a>
           </p>
 
@@ -99,18 +99,23 @@ export default async function ShoePage({ params }: Props) {
         </div>
       </div>
 
-      <section id="upit" aria-labelledby="upit-naslov" className="mt-16 max-w-2xl scroll-mt-6">
-        <h2 id="upit-naslov" className="text-xl">
-          Upit za model {shoe.name}
-        </h2>
-        <p className="mt-3 text-muted">
-          Ili nas pozovite na <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>, pišite na{' '}
-          <a href={viberHref}>Viber</a> ili <a href={whatsappHref}>WhatsApp</a>.
-        </p>
-        <div className="mt-6">
-          <InquiryForm
-            shoe={{ id: shoe.id, name: shoe.name, heelHeights: shoe.heelHeights, materials: shoe.materials }}
-          />
+      {/* Heading beside the form, in the same columns as the contact page. */}
+      <section
+        id="upit"
+        aria-labelledby="upit-naslov"
+        className="mt-20 grid scroll-mt-6 gap-8 border-t border-line pt-12 lg:grid-cols-[4fr_7fr] lg:gap-16"
+      >
+        <div>
+          <h2 id="upit-naslov" className="text-h2">
+            Upit za model {shoe.name}
+          </h2>
+          <p className="mt-3 text-muted">
+            Ili nas pozovite na <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>, pišite na{' '}
+            <a href={viberHref}>Viber</a> ili <a href={whatsappHref}>WhatsApp</a>.
+          </p>
+        </div>
+        <div>
+          <InquiryForm shoe={{ id: shoe.id, name: shoe.name }} />
         </div>
       </section>
     </article>

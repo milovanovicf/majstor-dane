@@ -151,9 +151,12 @@ export const Shoes: CollectionConfig = {
     {
       name: 'featured',
       type: 'checkbox',
-      label: 'Istaknut na početnoj',
+      label: 'Istaknut',
       defaultValue: false,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'Istaknut model je prikazan veći u listi modela i ima prednost na početnoj strani.',
+      },
     },
     {
       name: 'sortOrder',

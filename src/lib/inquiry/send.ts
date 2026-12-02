@@ -11,7 +11,6 @@ import { contact, inquiry as copy } from '@/content/site'
 import { sendEmail } from '@/lib/email'
 
 import {
-  contactMethods,
   type Inquiry,
   type InquiryField,
   inquirySchema,
@@ -27,13 +26,7 @@ const fields = [
   'name',
   'phone',
   'email',
-  'contactMethod',
-  'size',
-  'footLength',
-  'footWidth',
-  'heelHeight',
-  'material',
-  'neededBy',
+  'model',
   'message',
   'consent',
 ] as const satisfies (keyof Inquiry)[]
@@ -70,17 +63,10 @@ async function preparePhotos(files: File[]) {
 
 function workshopEmailText(data: Inquiry, model: Model | undefined, siteUrl: string, photoCount: number) {
   const rows: [string, string][] = [
-    ['Model', model ? `${model.name}\n${siteUrl}/modeli/${model.slug}` : 'Opšti upit, bez modela'],
+    ['Model', model ? `${model.name}\n${siteUrl}/modeli/${model.slug}` : data.model || 'Opšti upit, bez modela'],
     ['Ime', data.name],
     ['Telefon', data.phone],
     ['E-mail', data.email],
-    ['Javiti se', contactMethods[data.contactMethod]],
-    ['Broj (EU)', data.size],
-    ['Dužina stopala', data.footLength && `${data.footLength} cm`],
-    ['Širina stopala', data.footWidth && `${data.footWidth} cm`],
-    ['Visina štikle', data.heelHeight],
-    ['Materijal i boja', data.material],
-    ['Potrebno do', data.neededBy && data.neededBy.split('-').reverse().join('.') + '.'],
     ['Fotografije', photoCount ? `${photoCount} u prilogu` : ''],
   ]
   return [
@@ -128,9 +114,9 @@ export async function sendInquiry(shoeId: number | null, _previous: InquiryState
   try {
     await sendEmail({
       to: process.env.INQUIRY_EMAIL_TO || contact.email,
-      subject: ['Upit', model?.name ?? 'opšti', data.size && `br. ${data.size}`, data.name].filter(Boolean).join(', '),
+      subject: ['Upit', model?.name ?? (data.model || 'opšti'), data.name].join(', '),
       text: workshopEmailText(data, model, siteUrl, photos.length),
-      replyTo: data.email || undefined,
+      replyTo: data.email,
       attachments: photos,
     })
   } catch (error) {
@@ -138,15 +124,13 @@ export async function sendInquiry(shoeId: number | null, _previous: InquiryState
     return { status: 'failed' }
   }
 
-  if (data.email) {
-    after(async () => {
-      try {
-        await sendEmail({ to: data.email, replyTo: contact.email, ...copy.confirmation(model?.name) })
-      } catch (error) {
-        console.error('Inquiry confirmation email failed', error)
-      }
-    })
-  }
+  after(async () => {
+    try {
+      await sendEmail({ to: data.email, replyTo: contact.email, ...copy.confirmation(model?.name) })
+    } catch (error) {
+      console.error('Inquiry confirmation email failed', error)
+    }
+  })
 
   return { status: 'sent' }
 }
