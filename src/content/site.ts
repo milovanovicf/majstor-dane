@@ -37,51 +37,76 @@ export const home = {
     'Radionica Majstor Dane u Beogradu pravi plesne cipele, baletske patike, obuću za gimnastiku, mažoretkinje i folklor, kao i cipele za venčanje.',
     'Svaki par se pravi po meri vašeg stopala, od materijala koji izaberete. U katalogu su modeli koje smo do sada radili. Izaberite jedan i pošaljite upit, a mi ćemo vam se javiti.',
   ],
-  // [TODO: prava fotografija radionice ili majstora za početnu stranu]
+  /**
+   * The two model grids on the home page, five models each (one large, four regular). Models
+   * marked "Istaknut" come first. Category slugs as in the admin.
+   */
+  grids: {
+    dance: ['zenske-latino', 'zenske-tango', 'zenske-standard', 'zenske-nastavnicke'],
+    stage: ['baletske-patike', 'gimnastika', 'mazoretkinje', 'dzez-patike', 'muske'],
+  },
+  /** File names (without .jpg) of the workshop's photos in the media library. */
+  photos: {
+    /** The hero: dancers' legs in a circle, in the workshop's sandals. */
+    hero: 'plesacice-krug',
+    wedding: 'mlada-buket-cipele',
+    hands: 'radionica-ruke-majstora',
+    mark: 'detalj-zlatni-znak',
+    heel: 'radionica-potpetice',
+  },
+  /**
+   * Beside "Šta birate vi": the line drawing of a heel, or the close-up photo of heels in the
+   * workshop. [TODO: klijent bira crtež ili fotografiju]
+   */
+  heelVisual: 'drawing' as 'drawing' | 'photo',
   heroPhotoNote: '[TODO: fotografija radionice]',
+  madeToMeasure: [
+    { title: 'Visina štikle', text: 'Recite koju visinu želite, ili vas posavetujemo.' },
+    { title: 'Materijal i boja', text: 'Saten, velur, koža ili glitter, u boji koju izaberete.' },
+    { title: 'Mera', text: 'Mere uzimamo u radionici, kada dođete.' },
+  ],
 }
 
+/**
+ * Every customer comes to the workshop in person: measurements are always taken there, also for
+ * customers from other cities and abroad. The site takes no orders and no measurements.
+ */
 export const orderSteps = [
   {
     title: 'Izaberite model',
     text: 'U katalogu pronađite model koji vam se dopada. Ako nemate određen model na umu, opišite nam šta vam treba.',
   },
   {
-    title: 'Pošaljite upit',
-    text: 'Upišite broj, visinu štikle, materijal ili boju i do kada vam trebaju cipele. Možete i da nas pozovete ili pišete na Viber.',
+    title: 'Javite se',
+    text: 'Pošaljite upit, pozovite nas ili pišite na Viber, da dogovorimo termin dolaska.',
   },
   {
-    title: 'Dogovaramo detalje',
-    text: 'Javljamo vam se da proverimo mere, cenu i rok izrade. [TODO: da li je potrebno doći u radionicu na uzimanje mere?]',
+    title: 'Dolazite u radionicu',
+    text: 'Uzimamo mere i zajedno biramo materijal, visinu štikle i boju.',
   },
   {
-    title: 'Preuzimanje',
-    text: '[TODO: rok izrade od klijenta] [TODO: lično preuzimanje ili slanje poštom, i kako se plaća]',
+    title: 'Izrada i preuzimanje',
+    text: '[TODO: rok izrade] [TODO: preuzimanje lično ili slanje, posebno za kupce iz drugih gradova i inostranstva]',
   },
 ] as const
 
-export const measuring = {
-  intro:
-    'Ako ne možete da dođete u radionicu, mere stopala možete uzeti i sami. Treba vam list papira, olovka i metar. [TODO: potvrditi postupak sa radionicom]',
-  steps: [
-    'Stanite bosi na papir, oslonjeni na celo stopalo, najbolje uveče jer je stopalo tada malo veće.',
-    'Neka vam neko olovkom, držeći je uspravno, ocrta stopalo.',
-    'Izmerite dužinu od pete do najdužeg prsta i širinu na najširem delu, u centimetrima.',
-    'Isto uradite i za drugo stopalo. Pošaljite nam obe mere, a ako želite i fotografiju crteža.',
-  ],
-  help: 'Ako niste sigurni, pozovite nas pa ćemo vas provesti kroz merenje.',
-} as const
+/** For customers who live outside Belgrade. */
+export const travelNote = {
+  title: 'Dolazite iz drugog grada ili iz inostranstva?',
+  text: 'Dobrodošli ste. Mere uzimamo u radionici, pa nam se javite pre puta da zajedno dogovorimo dolazak.',
+  todo: '[TODO: broj dolazaka (mere, proba, preuzimanje?) i da li se gotove cipele šalju poštom]',
+}
 
 export const inquiry = {
   // [TODO: za koliko dana radionica odgovara na upit]
-  replyTime: 'Javićemo vam se čim pogledamo upit. [TODO: rok za odgovor]',
+  replyTime: 'Javićemo vam se da dogovorimo vaš dolazak u radionicu. [TODO: rok za odgovor]',
   /** Sent to the customer when they leave an email. Fixed text only, so the form can't be used to send spam. */
   confirmation: (modelName: string | undefined) => ({
     subject: modelName ? `Primili smo vaš upit za model ${modelName}` : 'Primili smo vaš upit',
     text: [
       'Dobar dan,',
       '',
-      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se na način koji ste izabrali. [TODO: rok za odgovor]`,
+      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se e-mailom, ili telefonom ako ste ga naveli, da dogovorimo vaš dolazak u radionicu. Mere uzimamo kod nas, a tada zajedno biramo i materijal, visinu štikle i boju. [TODO: rok za odgovor]`,
       '',
       `Ako želite nešto da dodate, odgovorite na ovu poruku ili nas pozovite na ${contact.mobile.display}.`,
       `Radno vreme: ${contact.hours.map((row) => `${row.days.toLowerCase()} ${row.time}`).join(', ')}.`,
@@ -93,6 +118,20 @@ export const inquiry = {
 }
 
 export const about = {
+  /** File names (without .jpg) of the workshop's photos in the media library. */
+  photos: {
+    maker: 'radionica-majstor-u-kecelji',
+    mark: 'detalj-zlatni-znak',
+    insoles: 'detalj-ulosci-sa-znakom',
+    newspaper: 'novinski-clanak',
+  },
+  /** How one pair is made, a photo per step. [TODO: radionica da potvrdi opis koraka] */
+  process: [
+    { photo: 'radionica-iseceni-delovi', caption: 'Kroj', text: 'Delovi se isecaju čeličnim noževima po kalupu modela.' },
+    { photo: 'radionica-saten-na-kalupu', caption: 'Na kalupu', text: 'Gornjište se navlači na kalup i oblikuje.' },
+    { photo: 'radionica-kristali', caption: 'Ukrasi', text: 'Kristali i ukrasi se postavljaju ručno, jedan po jedan.' },
+    { photo: 'radionica-brusenje', caption: 'Đon', text: 'Đon se lepi i brusi na meru.' },
+  ],
   paragraphs: [
     'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
     'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
@@ -109,7 +148,7 @@ export const privacy = {
     },
     {
       title: 'Koje podatke prikupljamo',
-      text: 'Kada pošaljete upit: ime, telefon, e-mail ako ga navedete, mere stopala, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
+      text: 'Kada pošaljete upit: ime, e-mail, telefon ako ga navedete, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
     },
     {
       title: 'Zašto',
