@@ -1,0 +1,98 @@
+import config from '@payload-config'
+import { draftMode } from 'next/headers'
+import { getPayload, type Where } from 'payload'
+import { cache } from 'react'
+
+import type { Category, Media, Shoe } from '@/payload-types'
+
+const payload = () => getPayload({ config })
+
+export function media(value: number | Media | null | undefined): Media | undefined {
+  return typeof value === 'object' && value !== null ? value : undefined
+}
+
+export function coverOf(shoe: Shoe): Media | undefined {
+  return media(shoe.gallery?.[0])
+}
+
+export const topCategories = cache(async () => {
+  const { docs } = await (await payload()).find({
+    collection: 'categories',
+    where: { parent: { exists: false } },
+    sort: ['sortOrder', 'name'],
+    depth: 1,
+    limit: 100,
+    pagination: false,
+  })
+  return docs
+})
+
+export const categoryBySlug = cache(async (slug: string) => {
+  const { docs } = await (await payload()).find({
+    collection: 'categories',
+    where: { slug: { equals: slug } },
+    depth: 1,
+    limit: 1,
+  })
+  return docs[0]
+})
+
+export const subcategories = cache(async (parentId: number) => {
+  const { docs } = await (await payload()).find({
+    collection: 'categories',
+    where: { parent: { equals: parentId } },
+    sort: ['sortOrder', 'name'],
+    depth: 1,
+    limit: 100,
+    pagination: false,
+  })
+  return docs
+})
+
+export async function allCategorySlugs() {
+  const { docs } = await (await payload()).find({
+    collection: 'categories',
+    select: { slug: true },
+    limit: 1000,
+    pagination: false,
+  })
+  return docs.map((doc) => doc.slug).filter(Boolean)
+}
+
+async function findShoes(where: Where, limit = 200) {
+  const { docs } = await (await payload()).find({
+    collection: 'shoes',
+    where: { and: [where, { _status: { equals: 'published' } }] },
+    sort: ['sortOrder', 'name'],
+    depth: 1,
+    limit,
+    pagination: false,
+  })
+  return docs
+}
+
+export const featuredShoes = cache(() => findShoes({ featured: { equals: true } }, 8))
+
+/** Models in a category or in any of its subcategories. */
+export async function shoesIn(category: Category) {
+  const children = await subcategories(category.id)
+  return findShoes({ categories: { in: [category.id, ...children.map((child) => child.id)] } })
+}
+
+/** Published model, or the latest draft when an editor opened the admin preview. */
+export const shoeBySlug = cache(async (slug: string) => {
+  const { isEnabled: preview } = await draftMode()
+  const { docs } = await (await payload()).find({
+    collection: 'shoes',
+    where: preview ? { slug: { equals: slug } } : { slug: { equals: slug }, _status: { equals: 'published' } },
+    draft: preview,
+    depth: 1,
+    limit: 1,
+  })
+  return docs[0]
+})
+
+export async function allShoeSlugs() {
+  const docs = await findShoes({}, 1000)
+  return docs.map((doc) => doc.slug).filter(Boolean)
+}

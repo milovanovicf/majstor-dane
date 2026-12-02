@@ -1,16 +1,32 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
+import { ContactBar } from '@/components/ContactBar'
+import { SiteFooter } from '@/components/SiteFooter'
+import { SiteHeader } from '@/components/SiteHeader'
+
+import { sans, serif } from './fonts'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Majstor Dane',
+  metadataBase: process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL) : undefined,
+  title: { default: 'Majstor Dane · ručno pravljena obuća po meri', template: '%s · Majstor Dane' },
+  description:
+    'Plesne cipele, baletske patike, obuća za gimnastiku, mažoretkinje i folklor. Pravimo po meri u radionici u Beogradu.',
 }
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="sr-Latn">
-      <body>{children}</body>
+    <html lang="sr-Latn" className={`${sans.variable} ${serif.variable}`}>
+      <body className="min-h-screen">
+        <a href="#sadrzaj" className="sr-only focus:not-sr-only focus:absolute focus:p-3">
+          Preskoči na sadržaj
+        </a>
+        <SiteHeader />
+        <main id="sadrzaj">{children}</main>
+        <SiteFooter />
+        <ContactBar />
+      </body>
     </html>
   )
 }

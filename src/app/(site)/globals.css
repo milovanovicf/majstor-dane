@@ -1,1 +1,123 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-paper: #f5f1e8;
+  --color-ink: #2b2824;
+  --color-muted: #6b635a;
+  --color-accent: #7a3b2a;
+  --color-line: #d9d1c3;
+  --color-white: #ffffff;
+
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-serif: var(--font-literata), Georgia, serif;
+
+  /* 1.25 scale from an 18px body. */
+  --text-*: initial;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.4rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 1.25;
+  --text-2xl: 2.2rem;
+  --text-2xl--line-height: 1.15;
+  --text-3xl: 2.75rem;
+  --text-3xl--line-height: 1.1;
+
+  --radius-*: initial;
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .prose-text > * + * {
+    margin-top: 1em;
+  }
+
+  .prose-text ul {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+
+  .prose-text ol {
+    list-style: decimal;
+    padding-left: 1.25em;
+  }
+
+  .prose-text a {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-white);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms;
+  }
+
+  .button:hover {
+    background: var(--color-ink);
+  }
+
+  .button-quiet {
+    background: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+  }
+
+  .button-quiet:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
