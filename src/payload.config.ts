@@ -7,7 +7,9 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
+import { Shoes } from './collections/Shoes'
 import { Users } from './collections/Users'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -23,7 +25,7 @@ export default buildConfig({
     supportedLanguages: { 'rs-latin': rsLatin },
     fallbackLanguage: 'rs-latin',
   },
-  collections: [Users, Media],
+  collections: [Shoes, Categories, Media, Users],
   editor: lexicalEditor(),
   graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET ?? '',

@@ -5,6 +5,7 @@ import { loggedIn } from '@/access/roles'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Slika', plural: 'Slike' },
+  admin: { group: 'Katalog' },
   access: {
     read: () => true,
     create: loggedIn,
