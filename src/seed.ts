@@ -15,6 +15,7 @@ if (!['localhost', '127.0.0.1'].includes(databaseHost)) {
 }
 
 const payload = await getPayload({ config })
+const context = { skipRevalidate: true }
 
 const { totalDocs } = await payload.count({ collection: 'categories' })
 if (totalDocs > 0) {
@@ -25,6 +26,7 @@ if (totalDocs > 0) {
 async function category(name: string, sortOrder: number, parent?: number) {
   const doc = await payload.create({
     collection: 'categories',
+    context,
     data: { name, slug: slugify(name) ?? '', sortOrder, parent },
   })
   return doc.id
@@ -44,6 +46,7 @@ async function placeholderImage(name: string, colour: string) {
     .toBuffer()
   const doc = await payload.create({
     collection: 'media',
+    context,
     data: { alt: `[Primer] ${name}` },
     file: { data, mimetype: 'image/jpeg', name: `${name}.jpg`, size: data.length },
   })
@@ -115,6 +118,7 @@ for (const [index, shoe] of shoes.entries()) {
   }
   await payload.create({
     collection: 'shoes',
+    context,
     data: {
       name: shoe.name,
       slug: slugify(shoe.name) ?? '',

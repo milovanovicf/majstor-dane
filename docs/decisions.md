@@ -27,3 +27,13 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - **SEO** is a plain `meta` group (title, description), no plugin. Empty means the page falls back to name and short description.
 - **Prices are stored in RSD** (whole dinars in `priceFrom`), not EUR. A conversion rate for showing other currencies comes later; the stored value stays RSD.
 - The admin "preview" button waits for M3, when the public URLs exist.
+
+## Milestone 3
+
+- **Design direction** approved: warm off-white `#F5F1E8`, text `#2B2824`, secondary `#6B635A`, one oxblood accent `#7A3B2A`, `#D9D1C3` lines instead of shadows, no dark mode. Source Sans 3 for text, Literata for headings, self-hosted via `next/font`. Corners 0–2px. Every page is checked against `docs/anti-ai-checklist.md`.
+- **URLs:** `/katalog` (all categories), `/katalog/<slug>` (category or subcategory), `/modeli/<slug>`, `/kako-naruciti`, `/o-nama`, `/kontakt`, `/politika-privatnosti`.
+- **Contact details** come from the old site's Kontakt page. Viber and WhatsApp use the mobile number until the client confirms.
+- **Revalidation:** catalog pages are prerendered. Any published change to a model, category or image calls `revalidatePath('/', 'layout')`, so every page rebuilds on its next visit. Draft-only saves don't. Simpler than tracking which page shows which model, and cheap at this catalog size.
+- **Images** use the sizes Payload makes on upload (`<img srcset>`), not `next/image`, so there are no Vercel image-optimization charges.
+- **Admin preview** (`/preview?id=…`) checks the Payload login cookie instead of a shared secret, then turns on Next.js draft mode.
+- **Unknown URLs** go to a catch-all route that returns the site's 404. M5 adds the redirect lookup there.
