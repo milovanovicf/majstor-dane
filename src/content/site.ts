@@ -105,7 +105,7 @@ export const inquiry = {
     text: [
       'Dobar dan,',
       '',
-      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se e-mailom, ili telefonom ako ste ga naveli, da dogovorimo vaš dolazak u radionicu. Mere uzimamo kod nas, a tada zajedno biramo i materijal, visinu štikle i boju. [TODO: rok za odgovor]`,
+      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se da dogovorimo vaš dolazak u radionicu. Mere uzimamo kod nas, a tada zajedno biramo i materijal, visinu štikle i boju. [TODO: rok za odgovor]`,
       '',
       `Ako želite nešto da dodate, odgovorite na ovu poruku ili nas pozovite na ${contact.mobile.display}.`,
       `Radno vreme: ${contact.hours.map((row) => `${row.days.toLowerCase()} ${row.time}`).join(', ')}.`,
@@ -147,7 +147,7 @@ export const privacy = {
     },
     {
       title: 'Koje podatke prikupljamo',
-      text: 'Kada pošaljete upit: ime, e-mail, telefon ako ga navedete, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
+      text: 'Kada pošaljete upit: ime, telefon, e-mail ako ga navedete, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
     },
     {
       title: 'Zašto',

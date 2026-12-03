@@ -80,7 +80,7 @@ function workshopEmailText(data: Inquiry, model: Model | undefined, siteUrl: str
 export async function sendInquiry(shoeId: number | null, _previous: InquiryState, form: FormData): Promise<InquiryState> {
   // Bots fill the hidden field or submit instantly. They get the success message and nothing is sent.
   const elapsed = Number(form.get('elapsed'))
-  if (form.get('website') || (elapsed > 0 && elapsed < MIN_FILL_MS)) return { status: 'sent' }
+  if (form.get('website') || (elapsed > 0 && elapsed < MIN_FILL_MS)) return { status: 'sent', confirmed: false }
 
   const model = await publishedModel(shoeId)
   const parsed = inquirySchema({ messageRequired: !model }).safeParse(
@@ -116,7 +116,7 @@ export async function sendInquiry(shoeId: number | null, _previous: InquiryState
       to: process.env.INQUIRY_EMAIL_TO || contact.email,
       subject: ['Upit', model?.name ?? (data.model || 'opšti'), data.name].join(', '),
       text: workshopEmailText(data, model, siteUrl, photos.length),
-      replyTo: data.email,
+      replyTo: data.email || undefined,
       attachments: photos,
     })
   } catch (error) {
@@ -124,13 +124,15 @@ export async function sendInquiry(shoeId: number | null, _previous: InquiryState
     return { status: 'failed' }
   }
 
-  after(async () => {
-    try {
-      await sendEmail({ to: data.email, replyTo: contact.email, ...copy.confirmation(model?.name) })
-    } catch (error) {
-      console.error('Inquiry confirmation email failed', error)
-    }
-  })
+  if (data.email) {
+    after(async () => {
+      try {
+        await sendEmail({ to: data.email, replyTo: contact.email, ...copy.confirmation(model?.name) })
+      } catch (error) {
+        console.error('Inquiry confirmation email failed', error)
+      }
+    })
+  }
 
-  return { status: 'sent' }
+  return { status: 'sent', confirmed: data.email !== '' }
 }
