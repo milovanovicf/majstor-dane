@@ -3,12 +3,15 @@
 import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 
-/** Pages that already show the phone and contact details large get only the footer's bottom row. */
-const compactOn = ['/kontakt']
+/**
+ * Pages that end with their own contact section get only the footer's bottom row, so the phone
+ * and the inquiry button don't show twice in a row.
+ */
+const compactOn = ['/kontakt', '/kako-naruciti']
 
 /**
  * The footer's frame. The full footer has the contact band above the bottom row; the compact one
- * (on Kontakt) has the bottom row alone, on the same sand background.
+ * (on the pages above) has the bottom row alone, on the same sand background.
  */
 export function SiteFooterFrame({ band, bottom }: { band: ReactNode; bottom: ReactNode }) {
   const compact = compactOn.includes(usePathname())

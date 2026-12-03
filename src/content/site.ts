@@ -138,6 +138,27 @@ export const about = {
   ],
 }
 
+/**
+ * Workshop photos on Kako naručiti: the cut pieces beside step 3 (choosing the material), and the
+ * rest of the making in a strip under step 4.
+ */
+export const orderPhotos = {
+  visit: about.process[0],
+  making: about.process.slice(1),
+}
+
+/**
+ * "Česta pitanja" on Kako naručiti. Answers come from the workshop; never fill them in here.
+ * In production only answered questions are listed, and the section is left out while none is.
+ */
+export const faq = [
+  { question: 'Koliko traje izrada?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Da li treba da zakažem dolazak?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Koliko puta treba da dođem?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Da li šaljete gotove cipele u drugi grad ili inostranstvo?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Kako se plaća?', answer: '[TODO: odgovor radionice]' },
+]
+
 export const privacy = {
   updated: '[TODO: datum]',
   sections: [
