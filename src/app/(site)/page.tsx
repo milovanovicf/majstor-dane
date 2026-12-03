@@ -38,7 +38,7 @@ export default async function HomePage() {
     <>
       {/* Text on paper, and the dancers in the workshop's sandals beside it. */}
       {/* The text first, over one photo of dancers in the workshop's sandals. */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
+      <section data-hero className="relative isolate overflow-hidden bg-ink text-white">
         <Photo image={hero} sizes="100vw" className="absolute inset-0 -z-10 grayscale" priority />
         {/* A flat tint, not a gradient, so white text reads on the light floor. */}
         <div aria-hidden className="absolute inset-0 -z-10 bg-ink/50" />

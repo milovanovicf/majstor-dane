@@ -13,8 +13,9 @@ const compactOn = ['/kontakt']
 export function SiteFooterFrame({ band, bottom }: { band: ReactNode; bottom: ReactNode }) {
   const compact = compactOn.includes(usePathname())
   return (
-    // Below a page that ends in a coloured band, the footer starts right at its edge.
-    <footer className="mt-24 bg-sand pb-14 lg:pb-0 [main:has(>section.bg-card:last-child)+&]:mt-0">
+    // Below a page that ends in a coloured band, the footer starts right at its edge. The bottom
+    // padding on phones is the contact bar's height, so the bar never covers the last row.
+    <footer className="mt-24 bg-sand pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0 [main:has(>section.bg-card:last-child)+&]:mt-0">
       {!compact && band}
       <div className={compact ? 'pt-12' : undefined}>{bottom}</div>
     </footer>

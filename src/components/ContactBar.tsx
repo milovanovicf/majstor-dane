@@ -1,29 +1,71 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
-import { contact, viberHref, whatsappHref } from '@/content/site'
+import { contact } from '@/content/site'
 
-/** Fixed to the bottom of the screen on phones; the header and footer cover larger screens. */
+/** Without a hero ([data-hero]), the bar appears after this much scrolling. */
+const SHOW_AFTER = 300
+
+/**
+ * Fixed to the bottom of the screen on phones; the header and footer cover larger screens. It
+ * shows once the page is scrolled past its hero, and steps aside while the footer or the page's
+ * own inquiry form (#upit) is on screen. Kontakt is the form and the phone already, so not there.
+ */
 export function ContactBar() {
-  const onModelPage = usePathname().startsWith('/modeli/')
-  const inquiryHref = onModelPage ? '#upit' : '/kontakt#upit'
-  const item = 'flex min-h-14 items-center justify-center px-1 text-small font-medium no-underline'
+  const pathname = usePathname()
+  const onModelPage = pathname.startsWith('/modeli/')
+  const [scrolledIn, setScrolledIn] = useState(false)
+  const [covered, setCovered] = useState(false)
+
+  useEffect(() => {
+    const hero = document.querySelector('[data-hero]')
+    const onScroll = () => {
+      const past = hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > SHOW_AFTER
+      setScrolledIn(past)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    const inView = new Set<Element>()
+    const onChange = (entries: IntersectionObserverEntry[]) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target)
+        else inView.delete(entry.target)
+      }
+      setCovered(inView.size > 0)
+    }
+    const footer = new IntersectionObserver(onChange)
+    // The form counts as in view once it reaches the upper 60% of the screen; a form just
+    // peeking in at the bottom would otherwise hide the bar on short model pages almost at once.
+    const form = new IntersectionObserver(onChange, { rootMargin: '0px 0px -40% 0px' })
+    const footerElement = document.querySelector('footer')
+    const formElement = document.getElementById('upit')
+    if (footerElement) footer.observe(footerElement)
+    if (formElement) form.observe(formElement)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      footer.disconnect()
+      form.disconnect()
+    }
+  }, [pathname])
+
+  if (pathname === '/kontakt') return null
+  const shown = scrolledIn && !covered
+
   return (
     <nav
       aria-label="Brz kontakt"
-      className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line bg-paper pb-[env(safe-area-inset-bottom)] lg:hidden"
+      aria-hidden={!shown}
+      inert={!shown}
+      className={`fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-3 border-t border-line bg-paper px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[translate,visibility] duration-200 lg:hidden ${shown ? '' : 'invisible translate-y-full'}`}
     >
-      <a href={`tel:${contact.mobile.tel}`} className={item}>
+      <a href={`tel:${contact.mobile.tel}`} className="button button-secondary whitespace-nowrap">
         Pozovi
       </a>
-      <a href={viberHref} className={`${item} border-l border-line`}>
-        Viber
-      </a>
-      <a href={whatsappHref} className={`${item} border-l border-line`}>
-        WhatsApp
-      </a>
-      <a href={inquiryHref} className={`${item} bg-accent text-paper`}>
+      <a href={onModelPage ? '#upit' : '/kontakt#upit'} className="button whitespace-nowrap">
         Pošaljite upit
       </a>
     </nav>
