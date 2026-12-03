@@ -59,6 +59,10 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
           const link = (
             <Link
               href={item.href}
+              // The page changes but the link keeps focus, and the first key pressed after a mouse
+              // click (an arrow to scroll, say) would show its focus ring. Keyboard users (detail 0)
+              // keep their place.
+              onClick={(event) => event.detail > 0 && event.currentTarget.blur()}
               aria-current={active ? 'page' : undefined}
               className={`${linkClass} ${active ? 'underline decoration-accent' : 'no-underline hover:underline'}`}
             >
