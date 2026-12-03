@@ -203,7 +203,7 @@ export function InquiryForm({ shoe }: Props) {
           />
           <label
             htmlFor="upit-photos"
-            className="button button-secondary cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent"
+            className="button button-secondary cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
           >
             {photoNames.length ? 'Izaberite druge' : 'Izaberite fotografije'}
           </label>

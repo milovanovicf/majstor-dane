@@ -110,9 +110,18 @@
     text-decoration-thickness: 2px;
   }
 
+  /*
+   * One focus ring for every link, button and field, shown only for the keyboard (:focus-visible,
+   * never :focus, so a mouse click leaves no box). On the ink bands rose is too dark to see, so
+   * the ring there is paper.
+   */
   :focus-visible {
     outline: 2px solid var(--color-accent);
-    outline-offset: 3px;
+    outline-offset: 2px;
+  }
+
+  .bg-ink :focus-visible {
+    outline-color: var(--color-paper);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -181,11 +190,6 @@
   .button:hover {
     border-color: var(--color-accent-strong);
     background: var(--color-accent-strong);
-  }
-
-  .button:focus-visible {
-    outline: 2px solid var(--color-ink);
-    outline-offset: 3px;
   }
 
   .button-secondary {

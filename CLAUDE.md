@@ -32,9 +32,12 @@ shadows, corners 0–2px.
   (category · od price), category counts. The header phone number is a small secondary button.
 
 **Buttons:** one set of classes in `globals.css`. `.button` is the primary (rose fill, paper text,
-`accent-strong` on hover, an ink focus ring) and is always the stronger of the two on a page;
+`accent-strong` on hover) and is always the stronger of the two on a page;
 `.button button-secondary` is outlined in ink; `.button-sm` is the smaller size. No one-off
 button styles.
+
+**Focus:** one ring for every link, button and field, `:focus-visible` only (never `:focus`): rose,
+2px, offset 2px; paper on `bg-ink` bands.
 
 **Type scale** (Tailwind tokens; use only these, no `text-[…]` sizes):
 
