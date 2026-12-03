@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 
 import { Stitch } from '@/components/marks'
 import { PageHeading } from '@/components/PageHeading'
-import { faq, orderSteps, travelNote } from '@/content/site'
+import { faq, orderSteps } from '@/content/site'
 
 export const metadata: Metadata = {
   title: 'Kako naručiti',
@@ -35,14 +35,6 @@ export default function HowToOrderPage() {
           </li>
         ))}
       </ol>
-
-      <section aria-labelledby="iz-drugog-grada" className="mt-14 max-w-3xl border-l-2 border-accent pl-6 lg:ml-[calc(10rem+2rem)]">
-        <h2 id="iz-drugog-grada" className="text-h3">
-          {travelNote.title}
-        </h2>
-        <p className="mt-3 text-body-lg">{travelNote.text}</p>
-        <p className="mt-2 text-small text-muted">{travelNote.todo}</p>
-      </section>
 
       {questions.length > 0 && (
         <section aria-labelledby="cesta-pitanja" className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-[4fr_7fr] lg:gap-16">

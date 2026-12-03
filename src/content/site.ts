@@ -89,13 +89,6 @@ export const orderSteps = [
   },
 ] as const
 
-/** For customers who live outside Belgrade. */
-export const travelNote = {
-  title: 'Dolazite iz drugog grada ili iz inostranstva?',
-  text: 'Dobrodošli ste. Mere uzimamo u radionici, pa nam se javite pre puta da zajedno dogovorimo dolazak.',
-  todo: '[TODO: broj dolazaka (mere, proba, preuzimanje?) i da li se gotove cipele šalju poštom]',
-}
-
 export const inquiry = {
   // [TODO: za koliko dana radionica odgovara na upit]
   replyTime: 'Javićemo vam se da dogovorimo vaš dolazak u radionicu. [TODO: rok za odgovor]',
