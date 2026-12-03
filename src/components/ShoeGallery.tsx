@@ -4,7 +4,7 @@ import { useState } from 'react'
 
 import type { Media } from '@/payload-types'
 
-import { Photo } from './Photo'
+import { galleryPhotoSizes, Photo } from './Photo'
 
 export function ShoeGallery({ images }: { images: Media[] }) {
   const [current, setCurrent] = useState(0)
@@ -13,7 +13,7 @@ export function ShoeGallery({ images }: { images: Media[] }) {
     <div>
       <Photo
         image={images[current]}
-        sizes="(min-width: 64rem) 55vw, 100vw"
+        sizes={galleryPhotoSizes}
         className="aspect-[4/5] w-full"
         priority
       />

@@ -13,6 +13,7 @@ import type { CollectionConfig } from 'payload'
 import { loggedIn, publishedOrLoggedIn } from '@/access/roles'
 import { nameSlugField } from '@/fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
+import { redirectOldSlug } from '@/lib/redirects'
 
 export const Shoes: CollectionConfig = {
   slug: 'shoes',
@@ -32,7 +33,12 @@ export const Shoes: CollectionConfig = {
     listSearchableFields: ['name'],
     preview: (doc) => (doc.id ? `/preview?id=${doc.id}` : null),
   },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: {
+    beforeChange: [redirectOldSlug('shoes')],
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
+  // The SEO tab is added by the SEO plugin (payload.config.ts).
   fields: [
     {
       type: 'tabs',
@@ -134,15 +140,6 @@ export const Shoes: CollectionConfig = {
                 description: 'Upišite jednu vrednost i pritisnite Enter, npr. „crni satin".',
               },
             },
-          ],
-        },
-        {
-          name: 'meta',
-          label: 'SEO',
-          description: 'Nije obavezno. Ako ostavite prazno, koriste se naziv i kratak opis.',
-          fields: [
-            { name: 'title', type: 'text', label: 'Naslov za Google', maxLength: 70 },
-            { name: 'description', type: 'textarea', label: 'Opis za Google', maxLength: 160 },
           ],
         },
       ],

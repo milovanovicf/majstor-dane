@@ -4,10 +4,15 @@ import Link from 'next/link'
 import { PageHeading } from '@/components/PageHeading'
 import { Photo } from '@/components/Photo'
 import { media, shoesIn, subcategories, topCategories } from '@/lib/catalog'
+import { fixedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Modeli',
-  description: 'Svi modeli obuće koju pravimo po meri, po kategorijama.',
+export function generateMetadata(): Promise<Metadata> {
+  return fixedPageMetadata('katalog', {
+    title: 'Modeli plesne i scenske obuće',
+    description:
+      'Katalog modela: ženske i muške plesne cipele, baletske i džez patike, obuća za gimnastiku i mažoretkinje. Svaki model pravimo po meri u Beogradu.',
+    path: '/katalog',
+  })
 }
 
 function modelCount(count: number) {

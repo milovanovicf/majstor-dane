@@ -69,3 +69,13 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - **Bottom bar on phones** (2026-12-03): two buttons, "Pozovi" and "Pošaljite upit" (the model's own form on a model page, Kontakt elsewhere). Viber and WhatsApp moved to the mobile menu, the footer and Kontakt. The bar appears after the home hero (300px elsewhere), steps aside while the footer or the model page's form is on screen, and is not shown on Kontakt.
 - **Kako naručiti** (2026-12-03): the steps are text only (photos beside some steps were tried and dropped as inconsistent). "Česta pitanja" lists five questions whose answers are TODOs for the client; on the live site (`VERCEL_ENV=production`) only answered questions show, so the section stays hidden until one is answered. The "Niste sigurni koji model?" box is removed, since the footer already has the phone, Viber, WhatsApp and the inquiry button, and so is the out-of-town note, since the questions cover the number of visits and shipping.
 - **One footer** (2026-12-03): every page, Kontakt included, has the same full footer; the compact footer is gone.
+
+## SEO, transitions and motion (2026-12-03)
+
+- **Titles:** "%s · Majstor Dane, Beograd" from the layout. A title written in the admin is the whole title (the counter measures what Google shows). Fallbacks: a model is "Naziv · Kategorija", a subcategory "Latino, ženske".
+- **SEO fields** come from `@payloadcms/plugin-seo` (title, description, image, with its length counter and "generate" buttons that fill in the fallback). Models and categories get an SEO tab; the fixed pages, whose text is code, get one global, "Stranice (SEO)". The old `meta.title`/`meta.description` columns are the plugin's, so nothing written there was lost.
+- **No SiteSettings global:** the workshop's name, address, hours and phone stay in `src/content/site.ts`, and the ShoeStore JSON-LD reads them from there. Hours there now also carry `opens`/`closes`/`dayOfWeek`.
+- **Product JSON-LD** has an `AggregateOffer` only when "Cena od" is filled in; no ratings or reviews.
+- **Redirects:** see `docs/redirects.md`. They are 308, the status Next.js gives a permanent redirect from a page; Google treats it like 301.
+- **Analytics:** Vercel Web Analytics, see `docs/analytics.md`. Custom events need the Pro plan.
+- **Fonts:** only Fraunces and Work Sans are preloaded; Great Vibes and IBM Plex Mono swap in. Preloading all eight files held back the largest paint on phones.

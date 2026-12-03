@@ -9,6 +9,7 @@ import {
   MAX_PHOTOS,
   MAX_PHOTOS_BYTES,
 } from '@/lib/inquiry/schema'
+import { previousPath, trackEvent } from '@/lib/analytics'
 import { sendInquiry } from '@/lib/inquiry/send'
 import { shrinkImage } from '@/lib/inquiry/shrinkImage'
 
@@ -79,7 +80,12 @@ export function InquiryForm({ shoe }: Props) {
   useEffect(() => {
     if (state.status === 'invalid') formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
     if (state.status === 'sent' || state.status === 'failed') resultRef.current?.focus()
-  }, [state])
+    if (state.status === 'sent') {
+      // Kako naručiti has no form of its own; its visitors send the one on Kontakt.
+      const source = shoe ? 'model' : previousPath() === '/kako-naruciti' ? 'kako-naruciti' : 'kontakt'
+      trackEvent({ name: 'inquiry_submitted', source })
+    }
+  }, [state, shoe])
 
   const errors: Partial<Record<InquiryField, string>> = state.status === 'invalid' ? { ...state.errors } : {}
   if (photoError) errors.photos = photoError

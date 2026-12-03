@@ -2,10 +2,14 @@ import type { Metadata } from 'next'
 
 import { PageHeading } from '@/components/PageHeading'
 import { privacy } from '@/content/site'
+import { fixedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Politika privatnosti',
-  description: 'Koje podatke prikupljamo kada pošaljete upit i šta radimo s njima.',
+export function generateMetadata(): Promise<Metadata> {
+  return fixedPageMetadata('privatnost', {
+    title: 'Politika privatnosti',
+    description: 'Koje podatke radionica Majstor Dane prikuplja kada pošaljete upit, zašto, koliko dugo ih čuva i kako možete tražiti njihovo brisanje.',
+    path: '/politika-privatnosti',
+  })
 }
 
 export default function PrivacyPage() {

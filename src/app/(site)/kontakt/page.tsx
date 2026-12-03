@@ -3,19 +3,25 @@ import type { Metadata } from 'next'
 import { InquiryForm } from '@/components/InquiryForm'
 import { PageHeading } from '@/components/PageHeading'
 import { WorkshopMap } from '@/components/WorkshopMap'
+import { JsonLd } from '@/components/JsonLd'
 import { contact, viberHref, whatsappHref } from '@/content/site'
+import { fixedPageMetadata, shoeStoreJsonLd } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Kontakt',
-  description: `Pošaljite upit, pozovite ili dođite u radionicu: ${contact.street}, ${contact.city}.`,
+export function generateMetadata(): Promise<Metadata> {
+  return fixedPageMetadata('kontakt', {
+    title: 'Kontakt i radno vreme',
+    description: `Pošaljite upit, pozovite ${contact.mobile.display} ili pišite na Viber. Radionica je u ulici ${contact.street}, ${contact.city}; ${contact.hours.map((row) => `${row.days.toLowerCase()} ${row.time}`).join(', ')}.`,
+    path: '/kontakt',
+  })
 }
 
 const { lat, lon } = contact.location
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contact.street}, ${contact.city}`)}`
 
-export default function ContactPage() {
+export default async function ContactPage() {
   return (
     <div className="mx-auto max-w-[88rem] px-5 pt-12 lg:px-10 lg:pt-16">
+      <JsonLd data={await shoeStoreJsonLd()} />
       <PageHeading title="Kontakt">
         <p>Pošaljite upit ovde, ili nas pozovite i pišite na Viber. U radionicu možete doći u radno vreme.</p>
       </PageHeading>

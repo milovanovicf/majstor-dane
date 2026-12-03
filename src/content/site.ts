@@ -15,9 +15,16 @@ export const contact = {
   mobile: { display: '063 77 33 971', tel: '+381637733971' },
   // [TODO: potvrditi da su Viber i WhatsApp na mobilnom broju]
   messaging: '381637733971',
+  /** `time` is what the site shows; `opens`, `closes` and `dayOfWeek` are the same hours for search engines. */
   hours: [
-    { days: 'Radnim danima', time: '10–19 h' },
-    { days: 'Subotom', time: '10–14 h' },
+    {
+      days: 'Radnim danima',
+      time: '10–19 h',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '10:00',
+      closes: '19:00',
+    },
+    { days: 'Subotom', time: '10–14 h', dayOfWeek: ['Saturday'], opens: '10:00', closes: '14:00' },
   ],
 } as const
 

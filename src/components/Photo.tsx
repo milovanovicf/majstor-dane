@@ -26,6 +26,9 @@ type Props = {
 const zoomClass =
   'transition-transform duration-500 ease-out group-hover:scale-[1.04] hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:hover:scale-100'
 
+/** The main photo on a model's page; the page preloads it with the same sizes. */
+export const galleryPhotoSizes = '(min-width: 64rem) 55vw, 100vw'
+
 /** The generated sizes as a srcset, and the file for browsers without srcset support. */
 export function sourcesOf(image: Media) {
   const variants = [image.sizes?.thumbnail, image.sizes?.card, image.sizes?.detail, image]

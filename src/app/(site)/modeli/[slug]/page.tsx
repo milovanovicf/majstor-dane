@@ -2,14 +2,18 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { preload } from 'react-dom'
 
 import { InquiryForm } from '@/components/InquiryForm'
+import { JsonLd } from '@/components/JsonLd'
 import { formatPrice } from '@/components/price'
+import { galleryPhotoSizes, sourcesOf } from '@/components/Photo'
 import { ShoeGallery } from '@/components/ShoeGallery'
 import { contact, viberHref, whatsappHref } from '@/content/site'
-import { allShoeSlugs, coverOf, media, shoeBySlug } from '@/lib/catalog'
-import type { Category, Media } from '@/payload-types'
+import { allShoeSlugs, media, redirectOrNotFound, shoeBySlug } from '@/lib/catalog'
+import { breadcrumbJsonLd, categoriesOf, categoryTrail, productJsonLd, shoeMetadata } from '@/lib/seo'
+import { mainCategory } from '@/lib/seo-defaults'
+import type { Media } from '@/payload-types'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -20,12 +24,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const shoe = await shoeBySlug((await params).slug)
   if (!shoe) return {}
-  const cover = coverOf(shoe)
-  return {
-    title: shoe.meta?.title || shoe.name,
-    description: shoe.meta?.description || shoe.shortDescription || undefined,
-    openGraph: cover?.url ? { images: [{ url: cover.sizes?.card?.url ?? cover.url, alt: cover.alt }] } : undefined,
-  }
+  const metadata = await shoeMetadata(shoe)
+  const { isEnabled: preview } = await draftMode()
+  return preview ? { ...metadata, robots: { index: false } } : metadata
 }
 
 function OptionList({ title, values }: { title: string; values: string[] | null | undefined }) {
@@ -39,16 +40,29 @@ function OptionList({ title, values }: { title: string; values: string[] | null 
 }
 
 export default async function ShoePage({ params }: Props) {
-  const shoe = await shoeBySlug((await params).slug)
-  if (!shoe) notFound()
+  const { slug } = await params
+  const shoe = await shoeBySlug(slug)
+  if (!shoe) return redirectOrNotFound(`/modeli/${slug}`)
 
   const { isEnabled: preview } = await draftMode()
   const images = (shoe.gallery ?? []).map(media).filter((image): image is Media => Boolean(image))
-  const category = shoe.categories?.find((value): value is Category => typeof value === 'object')
+  const category = mainCategory(categoriesOf(shoe))
+
+  // The main photo is the largest thing on first view: start loading it before the stylesheet.
+  if (images[0]) {
+    const { srcSet, fallback } = sourcesOf(images[0])
+    preload(fallback, { as: 'image', imageSrcSet: srcSet, imageSizes: galleryPhotoSizes, fetchPriority: 'high' })
+  }
   const price = formatPrice(shoe.priceFrom)
 
   return (
     <article className="mx-auto max-w-[88rem] px-5 pt-10 lg:px-10 lg:pt-14">
+      <JsonLd
+        data={[
+          productJsonLd(shoe, images),
+          breadcrumbJsonLd([...(category ? categoryTrail(category) : []), { name: shoe.name, path: `/modeli/${shoe.slug}` }]),
+        ]}
+      />
       {preview && (
         <p className="mb-6 border border-accent p-3 text-small">
           Pregled nacrta: ovako će stranica izgledati posle objave. <Link href="/preview/exit" prefetch={false}>Izađi iz pregleda</Link>

@@ -1,9 +1,12 @@
 import config from '@payload-config'
 import { draftMode } from 'next/headers'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { getPayload, type Where } from 'payload'
 import { cache } from 'react'
 
 import type { Category, Media, Shoe } from '@/payload-types'
+
+import { normalizePath, redirectTargets } from './redirects'
 
 const payload = () => getPayload({ config })
 
@@ -116,7 +119,8 @@ export const shoeBySlug = cache(async (slug: string) => {
     collection: 'shoes',
     where: preview ? { slug: { equals: slug } } : { slug: { equals: slug }, _status: { equals: 'published' } },
     draft: preview,
-    depth: 1,
+    // 2: the categories' parents too, for the breadcrumb.
+    depth: 2,
     limit: 1,
   })
   return docs[0]
@@ -139,3 +143,27 @@ export const photosByName = cache(async (names: readonly string[]) => {
   const byName = new Map(docs.map((doc) => [doc.filename?.replace(/\.jpg$/, ''), doc]))
   return (name: string) => byName.get(name)
 })
+
+/** Where an old address now lives, from the redirects in the admin; undefined when it has none. */
+export const redirectFor = cache(async (path: string) => {
+  const { docs } = await (await payload()).find({
+    collection: 'redirects',
+    where: { from: { equals: normalizePath(path) } },
+    depth: 1,
+    limit: 1,
+  })
+  const to = docs[0]?.to
+  if (!to) return undefined
+  if (to.type === 'custom') return to.url || undefined
+  const target = to.reference
+  if (!target || typeof target.value !== 'object' || !target.value.slug) return undefined
+  if ('_status' in target.value && target.value._status !== 'published') return undefined
+  return `${redirectTargets[target.relationTo]}/${target.value.slug}`
+})
+
+/** The page for an address that matched nothing: a permanent redirect if the admin has one, else 404. */
+export async function redirectOrNotFound(path: string): Promise<never> {
+  const target = await redirectFor(path)
+  if (target && normalizePath(target) !== normalizePath(path)) permanentRedirect(target)
+  notFound()
+}

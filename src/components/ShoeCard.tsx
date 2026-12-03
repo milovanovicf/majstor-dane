@@ -1,16 +1,13 @@
 import Link from 'next/link'
 
 import { coverOf } from '@/lib/catalog'
-import type { Category, Shoe } from '@/payload-types'
+import { categoriesOf } from '@/lib/seo'
+import { mainCategory } from '@/lib/seo-defaults'
+import type { Shoe } from '@/payload-types'
 
 import { Photo } from './Photo'
 import { formatPrice } from './price'
 
-/** The most specific category a model is in: "Tango" rather than "Ženske". */
-function categoryOf(shoe: Shoe) {
-  const categories = shoe.categories.filter((value): value is Category => typeof value === 'object')
-  return (categories.find((category) => category.parent) ?? categories[0])?.name
-}
 
 /**
  * One model in a passe-partout: the same mat and padding around every photo, and the whole photo
@@ -29,12 +26,12 @@ export function ShoeCard({
   wideOnPhone?: boolean
   /**
    * The mono category and price line under the name, for catalog pages. Without it (the home
-   * page) only the name shows, and the photo's alt text is the name.
+   * page) only the name shows.
    */
   meta?: boolean
 }) {
   const price = formatPrice(shoe.priceFrom)
-  const metaLine = [categoryOf(shoe), price && `od ${price}`].filter(Boolean).join(' · ')
+  const metaLine = [mainCategory(categoriesOf(shoe))?.name, price && `od ${price}`].filter(Boolean).join(' · ')
   const span = large ? 'col-span-2 lg:row-span-2' : wideOnPhone ? 'col-span-2 lg:col-span-1' : ''
   return (
     <li className={`flex flex-col ${span}`}>
@@ -45,7 +42,6 @@ export function ShoeCard({
             sizes={large ? '(min-width: 64rem) 46vw, 100vw' : wideOnPhone ? '(min-width: 64rem) 22vw, 100vw' : '(min-width: 64rem) 22vw, 46vw'}
             className={`w-full bg-white ${large ? 'aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1' : 'aspect-[4/5]'}`}
             fit="contain"
-            alt={meta ? undefined : shoe.name}
             zoom
           />
         </div>

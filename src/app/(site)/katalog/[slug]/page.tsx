@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 
+import { JsonLd } from '@/components/JsonLd'
 import { PageHeading } from '@/components/PageHeading'
 import { ShoeGrid } from '@/components/ShoeCard'
-import { allCategorySlugs, categoryBySlug, shoesIn, subcategories } from '@/lib/catalog'
+import { allCategorySlugs, categoryBySlug, redirectOrNotFound, shoesIn, subcategories } from '@/lib/catalog'
+import { breadcrumbJsonLd, categoryMetadata, categoryTrail } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -14,22 +15,20 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const category = await categoryBySlug((await params).slug)
-  if (!category) return {}
-  return {
-    title: category.meta?.title || category.name,
-    description: category.meta?.description || category.description || undefined,
-  }
+  return category ? categoryMetadata(category) : {}
 }
 
 export default async function CategoryPage({ params }: Props) {
-  const category = await categoryBySlug((await params).slug)
-  if (!category) notFound()
+  const { slug } = await params
+  const category = await categoryBySlug(slug)
+  if (!category) return redirectOrNotFound(`/katalog/${slug}`)
 
   const parent = typeof category.parent === 'object' ? category.parent : undefined
   const [children, shoes] = await Promise.all([subcategories(category.id), shoesIn(category)])
 
   return (
     <div className="mx-auto max-w-[88rem] px-5 pt-12 lg:px-10 lg:pt-16">
+      <JsonLd data={breadcrumbJsonLd(categoryTrail(category))} />
       <nav aria-label="Putanja" className="mb-4 text-small text-muted">
         <Link href="/katalog">Modeli</Link>
         {parent && (
