@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 
 import { absoluteUrl } from '@/lib/site-url'
 
-const fixedPages = ['/', '/katalog', '/kako-naruciti', '/o-nama', '/kontakt', '/politika-privatnosti']
+const fixedPages = ['/', '/modeli', '/kako-naruciti', '/o-nama', '/kontakt', '/politika-privatnosti']
 
 /** Every public page; models and categories with the date they last changed in the admin. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -25,9 +25,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...fixedPages.map((path) => ({
       url: absoluteUrl(path),
       // The model lists change whenever the catalog does; the other pages are code.
-      lastModified: path === '/' || path === '/katalog' ? latest : undefined,
+      lastModified: path === '/' || path === '/modeli' ? latest : undefined,
     })),
-    ...categories.docs.map((doc) => ({ url: absoluteUrl(`/katalog/${doc.slug}`), lastModified: doc.updatedAt })),
+    ...categories.docs.map((doc) => ({ url: absoluteUrl(`/modeli/${doc.slug}`), lastModified: doc.updatedAt })),
     ...shoes.docs.map((doc) => ({ url: absoluteUrl(`/modeli/${doc.slug}`), lastModified: doc.updatedAt })),
   ]
 }

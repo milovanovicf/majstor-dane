@@ -20,8 +20,7 @@ function Chevron({ up }: { up: boolean }) {
 }
 
 export function isActive(href: string, pathname: string) {
-  if (pathname === href || pathname.startsWith(`${href}/`)) return true
-  return href === '/katalog' && pathname.startsWith('/modeli/')
+  return pathname === href || pathname.startsWith(`${href}/`)
 }
 
 export function MainNav({ categories }: { categories: MenuCategory[] }) {
@@ -69,7 +68,7 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
               {item.label}
             </Link>
           )
-          if (item.href !== '/katalog' || categories.length === 0) return <li key={item.href}>{link}</li>
+          if (item.href !== '/modeli' || categories.length === 0) return <li key={item.href}>{link}</li>
 
           return (
             <li
@@ -110,7 +109,7 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
                     return (
                       <li key={category.slug}>
                         <div className="flex items-center justify-between gap-3">
-                          <Link href={`/katalog/${category.slug}`} className={itemClass}>
+                          <Link href={`/modeli/${category.slug}`} className={itemClass}>
                             {category.name}
                           </Link>
                           {hasChildren && (
@@ -130,7 +129,7 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
                           <ul id={`meni-${category.slug}`} hidden={!isExpanded} className="mb-2 ml-1 border-l border-line pl-4">
                             {category.children.map((child) => (
                               <li key={child.slug}>
-                                <Link href={`/katalog/${child.slug}`} className={`${itemClass} text-small text-muted`}>
+                                <Link href={`/modeli/${child.slug}`} className={`${itemClass} text-small text-muted`}>
                                   {child.name}
                                 </Link>
                               </li>

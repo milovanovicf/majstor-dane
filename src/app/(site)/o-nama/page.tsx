@@ -97,7 +97,7 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-5 text-muted">[TODO: naziv novina, godina i jedna rečenica iz članka]</p>
           <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/katalog" className="button">
+            <Link href="/modeli" className="button">
               Pogledajte modele
             </Link>
             <Link href="/kontakt" className="font-medium">

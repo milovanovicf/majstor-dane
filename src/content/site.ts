@@ -32,7 +32,7 @@ export const viberHref = `viber://chat?number=%2B${contact.messaging}`
 export const whatsappHref = `https://wa.me/${contact.messaging}`
 
 export const navigation = [
-  { href: '/katalog', label: 'Modeli' },
+  { href: '/modeli', label: 'Modeli' },
   { href: '/kako-naruciti', label: 'Kako naručiti' },
   { href: '/o-nama', label: 'O radionici' },
   { href: '/kontakt', label: 'Kontakt' },

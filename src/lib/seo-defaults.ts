@@ -78,8 +78,7 @@ export const seoDefaults = {
     const value = collection === 'shoes' ? (doc as Partial<Shoe>).gallery?.[0] : (doc as Partial<Category>).coverImage
     return (idOf(value as number | Media | undefined) ?? '') as number | ''
   },
-  url(doc: Record<string, unknown>, collection: string | undefined) {
-    const path = collection === 'shoes' ? '/modeli/' : '/katalog/'
-    return absoluteUrl(`${path}${typeof doc.slug === 'string' ? doc.slug : ''}`)
+  url(doc: Record<string, unknown>) {
+    return absoluteUrl(`/modeli/${typeof doc.slug === 'string' ? doc.slug : ''}`)
   },
 }

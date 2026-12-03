@@ -63,17 +63,17 @@ const categories: [string, string][] = [
 ]
 
 const pages: [string, string][] = [
-  ['/kategorija-proizvoda/decije', '/katalog'],
+  ['/kategorija-proizvoda/decije', '/modeli'],
   ['/home', '/'],
-  ['/prodavnica', '/katalog'],
+  ['/prodavnica', '/modeli'],
   ['/contact-us', '/kontakt'],
   ['/stores', '/kontakt'],
   // Shop features the new site doesn't have.
-  ['/korpa', '/katalog'],
-  ['/placanje', '/katalog'],
-  ['/wishlist', '/katalog'],
-  ['/moj-nalog', '/katalog'],
-  ['/register', '/katalog'],
+  ['/korpa', '/modeli'],
+  ['/placanje', '/modeli'],
+  ['/wishlist', '/modeli'],
+  ['/moj-nalog', '/modeli'],
+  ['/register', '/modeli'],
 ]
 
 export const legacyRedirects: LegacyRedirect[] = [

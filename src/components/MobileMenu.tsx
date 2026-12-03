@@ -86,7 +86,7 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
         aria-controls="mobilni-meni"
         onClick={() => {
           if (open) return close(false)
-          setModelsOpen(isActive('/katalog', pathname))
+          setModelsOpen(isActive('/modeli', pathname))
           setOpenOn(pathname)
         }}
         aria-label={open ? 'Zatvori meni' : 'Meni'}
@@ -118,7 +118,7 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
                     {item.label}
                   </Link>
                 )
-                if (item.href !== '/katalog' || categories.length === 0) {
+                if (item.href !== '/modeli' || categories.length === 0) {
                   return (
                     <li key={item.href} className="border-b border-line py-1">
                       {link}
@@ -146,9 +146,9 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
                       {categories.map((category) => (
                         <li key={category.slug}>
                           <Link
-                            href={`/katalog/${category.slug}`}
+                            href={`/modeli/${category.slug}`}
                             onClick={linkClick}
-                            aria-current={pathname === `/katalog/${category.slug}` ? 'page' : undefined}
+                            aria-current={pathname === `/modeli/${category.slug}` ? 'page' : undefined}
                             className="inline-block py-2 text-body-lg no-underline aria-[current=page]:underline aria-[current=page]:decoration-accent"
                           >
                             {category.name}
@@ -158,9 +158,9 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
                               {category.children.map((child) => (
                                 <li key={child.slug}>
                                   <Link
-                                    href={`/katalog/${child.slug}`}
+                                    href={`/modeli/${child.slug}`}
                                     onClick={linkClick}
-                                    aria-current={pathname === `/katalog/${child.slug}` ? 'page' : undefined}
+                                    aria-current={pathname === `/modeli/${child.slug}` ? 'page' : undefined}
                                     className="inline-block py-1.5 no-underline aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent"
                                   >
                                     {child.name}

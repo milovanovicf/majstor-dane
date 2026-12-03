@@ -65,7 +65,7 @@ export default buildConfig({
       generateTitle: ({ doc, collectionConfig, req }) => seoDefaults.title(doc, collectionConfig?.slug, req),
       generateDescription: ({ doc, collectionConfig, req }) => seoDefaults.description(doc, collectionConfig?.slug, req),
       generateImage: ({ doc, collectionConfig }) => seoDefaults.image(doc, collectionConfig?.slug),
-      generateURL: ({ doc, collectionConfig }) => seoDefaults.url(doc, collectionConfig?.slug),
+      generateURL: ({ doc }) => seoDefaults.url(doc),
     }),
     // Old addresses (the previous site, renamed models) answered with a permanent redirect.
     redirectsPlugin({
@@ -112,7 +112,7 @@ export default buildConfig({
                   }
                   if (sub.name === 'reference' && sub.type === 'relationship') return { ...sub, label: 'Model ili kategorija' }
                   if (sub.name === 'url' && sub.type === 'text') {
-                    return { ...sub, label: 'Adresa', admin: { ...sub.admin, description: 'Npr. /kontakt ili /katalog.' } }
+                    return { ...sub, label: 'Adresa', admin: { ...sub.admin, description: 'Npr. /kontakt ili /modeli.' } }
                   }
                   return sub
                 }),

@@ -11,7 +11,7 @@ export function generateMetadata(): Promise<Metadata> {
     title: 'Modeli plesne i scenske obuće',
     description:
       'Katalog modela: ženske i muške plesne cipele, baletske i džez patike, obuća za gimnastiku i mažoretkinje. Svaki model pravimo po meri u Beogradu.',
-    path: '/katalog',
+    path: '/modeli',
   })
 }
 
@@ -39,12 +39,12 @@ export default async function CatalogPage() {
               <span aria-hidden className="label hidden text-muted sm:block">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <Link href={`/katalog/${category.slug}`} tabIndex={-1} aria-hidden className="block self-start bg-card p-2">
+              <Link href={`/modeli/${category.slug}`} tabIndex={-1} aria-hidden className="block self-start bg-card p-2">
                 <Photo image={media(category.coverImage)} sizes="12rem" className="aspect-[4/3] w-full" zoom />
               </Link>
               <div>
                 <h2 className="text-h2">
-                  <Link href={`/katalog/${category.slug}`} className="no-underline hover:underline">
+                  <Link href={`/modeli/${category.slug}`} className="no-underline hover:underline">
                     {category.name}
                   </Link>
                 </h2>
@@ -54,7 +54,7 @@ export default async function CatalogPage() {
                   <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                     {children[index].map((child) => (
                       <li key={child.id}>
-                        <Link href={`/katalog/${child.slug}`}>{child.name}</Link>
+                        <Link href={`/modeli/${child.slug}`}>{child.name}</Link>
                       </li>
                     ))}
                   </ul>

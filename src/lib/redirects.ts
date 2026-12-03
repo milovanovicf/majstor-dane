@@ -1,7 +1,7 @@
 import type { CollectionBeforeChangeHook, CollectionBeforeValidateHook } from 'payload'
 
 /** Pages a redirect can point at, and where each lives on the site. */
-export const redirectTargets = { shoes: '/modeli', categories: '/katalog' } as const
+export const redirectTargets = { shoes: '/modeli', categories: '/modeli' } as const
 type TargetCollection = keyof typeof redirectTargets
 
 /**
@@ -34,8 +34,8 @@ export const normalizeFrom: CollectionBeforeValidateHook = ({ data }) => {
  */
 export const redirectOldSlug =
   (collection: TargetCollection): CollectionBeforeChangeHook =>
-  async ({ data, operation, originalDoc, req }) => {
-    if (operation !== 'update' || !originalDoc?.id || typeof data.slug !== 'string') return data
+  async ({ context, data, operation, originalDoc, req }) => {
+    if (context.skipRedirect || operation !== 'update' || !originalDoc?.id || typeof data.slug !== 'string') return data
     // A model's address is live only once published; saving a draft doesn't move it yet.
     if ('_status' in data && data._status !== 'published') return data
 

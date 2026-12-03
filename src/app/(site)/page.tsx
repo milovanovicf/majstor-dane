@@ -64,7 +64,7 @@ export default async function HomePage() {
             <h1 className="mt-6 font-script text-display">{home.title}</h1>
             <p className="mt-6 text-body-lg text-white/90">{home.intro[0]}</p>
             <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/katalog" className="button">
+              <Link href="/modeli" className="button">
                 Pogledajte modele
               </Link>
               <Link href="/kako-naruciti" className="font-medium text-white">
@@ -86,7 +86,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-2 text-muted">Za latino, tango i standard.</p>
             </div>
-            <Link href="/katalog/zenske" className="font-medium">
+            <Link href="/modeli/zenske" className="font-medium">
               Sve ženske plesne
             </Link>
           </div>
@@ -120,7 +120,7 @@ export default async function HomePage() {
             </div>
           )}
           <p className="mt-8 px-5 lg:px-16">
-            <Link href="/katalog/vencanje" className="font-medium">
+            <Link href="/modeli/vencanje" className="font-medium">
               Pogledajte venčane modele
             </Link>
           </p>
@@ -137,7 +137,7 @@ export default async function HomePage() {
               </h2>
               <p className="mt-2 text-muted">Za balet, folklor, gimnastiku i heels dance.</p>
             </div>
-            <Link href="/katalog" className="font-medium">
+            <Link href="/modeli" className="font-medium">
               Svi modeli
             </Link>
           </div>

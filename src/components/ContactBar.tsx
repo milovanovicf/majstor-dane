@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
@@ -13,9 +14,15 @@ const SHOW_AFTER = 300
  * shows once the page is scrolled past its hero, and steps aside while the footer or the page's
  * own inquiry form (#upit) is on screen. Kontakt is the form and the phone already, so not there.
  */
+/** A model's page has its own form; the button goes there instead of Kontakt's. */
+function toOwnForm(event: React.MouseEvent<HTMLAnchorElement>) {
+  if (!document.getElementById('upit')) return
+  event.preventDefault()
+  window.location.hash = 'upit'
+}
+
 export function ContactBar() {
   const pathname = usePathname()
-  const onModelPage = pathname.startsWith('/modeli/')
   const [scrolledIn, setScrolledIn] = useState(false)
   const [covered, setCovered] = useState(false)
 
@@ -65,9 +72,9 @@ export function ContactBar() {
       <a href={`tel:${contact.mobile.tel}`} className="button button-secondary whitespace-nowrap">
         Pozovi
       </a>
-      <a href={onModelPage ? '#upit' : '/kontakt#upit'} className="button whitespace-nowrap">
+      <Link href="/kontakt#upit" onClick={toOwnForm} className="button whitespace-nowrap">
         Pošaljite upit
-      </a>
+      </Link>
     </nav>
   )
 }

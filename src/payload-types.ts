@@ -195,6 +195,9 @@ export interface Shoe {
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
+  /**
+   * Deo adrese stranice: mala slova, brojevi i crtice, bez č, ć, š, ž, đ. Pravi se sam od naziva. Ako ga promenite posle objave, stara adresa se sama preusmerava na novu.
+   */
   slug: string;
   /**
    * Istaknut model je prikazan veći u listi modela i ima prednost na početnoj strani.
@@ -249,6 +252,9 @@ export interface Category {
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
+  /**
+   * Deo adrese stranice: mala slova, brojevi i crtice, bez č, ć, š, ž, đ. Pravi se sam od naziva. Ako ga promenite posle objave, stara adresa se sama preusmerava na novu.
+   */
   slug: string;
   updatedAt: string;
   createdAt: string;
@@ -358,7 +364,7 @@ export interface Redirect {
           value: number | Category;
         } | null);
     /**
-     * Npr. /kontakt ili /katalog.
+     * Npr. /kontakt ili /modeli.
      */
     url?: string | null;
   };

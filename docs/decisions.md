@@ -31,7 +31,7 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 ## Milestone 3
 
 - **Design direction** approved: warm off-white `#F5F1E8`, text `#2B2824`, secondary `#6B635A`, one oxblood accent `#7A3B2A`, `#D9D1C3` lines instead of shadows, no dark mode. Source Sans 3 for text, Literata for headings, self-hosted via `next/font`. Corners 0–2px. Every page is checked against `docs/anti-ai-checklist.md`.
-- **URLs:** `/katalog` (all categories), `/katalog/<slug>` (category or subcategory), `/modeli/<slug>`, `/kako-naruciti`, `/o-nama`, `/kontakt`, `/politika-privatnosti`.
+- **URLs:** `/modeli` (all categories), `/modeli/<slug>` (a category, subcategory or model), `/kako-naruciti`, `/o-nama`, `/kontakt`, `/politika-privatnosti`. Categories and models share one prefix so the address matches the menu ("Modeli"); models stay flat, not under their category, because a model can be in several categories and its address must not change when it moves. A slug is therefore unique across both collections (checked in `src/fields/slug.ts`). Until 2026-12-03 categories were at `/katalog/<slug>`; those 308 to `/modeli/<slug>` (`next.config.ts`).
 - **Contact details** come from the old site's Kontakt page. Viber and WhatsApp use the mobile number until the client confirms.
 - **Revalidation:** catalog pages are prerendered. Any published change to a model, category or image calls `revalidatePath('/', 'layout')`, so every page rebuilds on its next visit. Draft-only saves don't. Simpler than tracking which page shows which model, and cheap at this catalog size.
 - **Images** use the sizes Payload makes on upload (`<img srcset>`), not `next/image`, so there are no Vercel image-optimization charges.

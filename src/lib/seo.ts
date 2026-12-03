@@ -78,7 +78,7 @@ export function categoryMetadata(category: Category) {
     title,
     absoluteTitle: category.meta?.title,
     description: category.meta?.description || category.description || fallback.categoryDescription(title),
-    path: `/katalog/${category.slug}`,
+    path: `/modeli/${category.slug}`,
     image: media(category.meta?.image) ?? media(category.coverImage),
   })
 }
@@ -128,7 +128,7 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]): Thing
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: 'Modeli', path: '/katalog' }, ...trail].map((item, index) => ({
+    itemListElement: [{ name: 'Modeli', path: '/modeli' }, ...trail].map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       name: item.name,
@@ -139,7 +139,7 @@ export function breadcrumbJsonLd(trail: { name: string; path: string }[]): Thing
 
 export function categoryTrail(category: Category) {
   const parent = parentOf(category)
-  return [...(parent ? [{ name: parent.name, path: `/katalog/${parent.slug}` }] : []), { name: category.name, path: `/katalog/${category.slug}` }]
+  return [...(parent ? [{ name: parent.name, path: `/modeli/${parent.slug}` }] : []), { name: category.name, path: `/modeli/${category.slug}` }]
 }
 
 /** Only what the catalog really holds: no offers without a price, no ratings or reviews. */
