@@ -1,9 +1,9 @@
 import { Fraunces, Great_Vibes, IBM_Plex_Mono, Work_Sans } from 'next/font/google'
 
 /*
- * Only the heading and text faces are preloaded. Preloading all four (eight files with latin-ext,
- * ~300 KB) held back the largest paint on phones; the script and the mono labels swap in when
- * they arrive.
+ * The script (home hero line only) isn't preloaded, so it doesn't compete with the hero photo on
+ * every other page. The mono stays preloaded: its labels sit in the home hero, and swapping it
+ * late shifted the text below.
  */
 
 // Headings. Variable: weight and optical size come from one file per subset.
@@ -34,5 +34,4 @@ export const mono = IBM_Plex_Mono({
   display: 'swap',
   weight: ['500'],
   variable: '--font-plex-mono',
-  preload: false,
 })

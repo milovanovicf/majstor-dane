@@ -60,7 +60,7 @@ export function ContactBar() {
       aria-label="Brz kontakt"
       aria-hidden={!shown}
       inert={!shown}
-      className={`fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-3 border-t border-line bg-paper px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[translate,visibility] duration-200 lg:hidden ${shown ? '' : 'invisible translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-10 grid grid-cols-2 gap-3 border-t border-line bg-paper px-5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] transition-[translate,opacity,visibility] duration-200 ease-out motion-reduce:translate-y-0 lg:hidden ${shown ? '' : 'invisible translate-y-full opacity-0'}`}
     >
       <a href={`tel:${contact.mobile.tel}`} className="button button-secondary whitespace-nowrap">
         Pozovi

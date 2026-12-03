@@ -18,9 +18,24 @@ export const metadata: Metadata = {
     'Plesne cipele, baletske patike, obuća za gimnastiku, mažoretkinje i folklor. Pravimo po meri u radionici u Beogradu.',
 }
 
+/**
+ * Runs before the page's images start loading, so it sees every load: marks each photo as loaded
+ * for its fade-in (globals.css). Without JavaScript the class is never set and nothing is hidden.
+ */
+const markLoadedPhotos = `document.documentElement.classList.add('fade-photos');
+['load', 'error'].forEach(function (type) {
+  document.addEventListener(type, function (event) {
+    if (event.target.tagName === 'IMG') event.target.setAttribute('data-loaded', '');
+  }, true);
+});`
+
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="sr-Latn" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable}`}>
+    // The script below adds `fade-photos` to the class list before React hydrates.
+    <html lang="sr-Latn" className={`${display.variable} ${body.variable} ${mono.variable} ${script.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: markLoadedPhotos }} />
+      </head>
       <body className="min-h-screen">
         <a href="#sadrzaj" className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:z-40 focus-visible:bg-paper focus-visible:p-3">
           Preskoči na sadržaj

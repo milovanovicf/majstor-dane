@@ -78,4 +78,5 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - **Product JSON-LD** has an `AggregateOffer` only when "Cena od" is filled in; no ratings or reviews.
 - **Redirects:** see `docs/redirects.md`. They are 308, the status Next.js gives a permanent redirect from a page; Google treats it like 301.
 - **Analytics:** Vercel Web Analytics, see `docs/analytics.md`. Custom events need the Pro plan.
-- **Fonts:** only Fraunces and Work Sans are preloaded; Great Vibes and IBM Plex Mono swap in. Preloading all eight files held back the largest paint on phones.
+- **Fonts:** Great Vibes (the home hero line only) is no longer preloaded, so it doesn't compete with the largest paint on other pages. IBM Plex Mono stays preloaded: left out, its late swap shifted the home hero text.
+- **Motion:** photo fade-in, card hover (1.03, rose underline, mouse only), menu and bottom bar entrance, and the photo morph; the rules are in `CLAUDE.md`. Browser back doesn't morph (React renders a popstate navigation synchronously to keep the scroll position).

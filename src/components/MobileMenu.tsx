@@ -101,7 +101,7 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
         ref={panelRef}
         id="mobilni-meni"
         hidden={!open}
-        className="fixed inset-x-0 top-[calc(3.75rem+1px)] bottom-0 overflow-y-auto overscroll-contain bg-paper"
+        className="fixed inset-x-0 top-[calc(3.75rem+1px)] bottom-0 overflow-y-auto overscroll-contain bg-paper transition-[opacity,translate] duration-200 ease-out starting:-translate-y-2 starting:opacity-0 motion-reduce:starting:translate-y-0"
       >
         <div className="flex min-h-full flex-col px-5 pt-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))]">
           <nav aria-label="Glavni meni">

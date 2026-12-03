@@ -274,3 +274,17 @@
     animation: none !important;
   }
 }
+
+/*
+ * Photos fade in as they load (Photo; not the priority photo, which is the largest paint). The
+ * frame keeps its size meanwhile, so nothing moves. `fade-photos` comes from the layout's script.
+ */
+.fade-photos img[data-fade]:not([data-loaded]) {
+  opacity: 0;
+}
+
+.fade-photos img[data-fade] {
+  transition:
+    opacity 300ms ease-out,
+    scale 300ms ease-out;
+}

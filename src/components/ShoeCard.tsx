@@ -21,10 +21,13 @@ export function ShoeCard({
   large = false,
   wideOnPhone = false,
   meta = true,
+  priority = false,
 }: {
   shoe: Shoe
   large?: boolean
   wideOnPhone?: boolean
+  /** Loaded first and shown without the fade: the card is the page's largest paint. */
+  priority?: boolean
   /**
    * The mono category and price line under the name, for catalog pages. Without it (the home
    * page) only the name shows.
@@ -45,11 +48,12 @@ export function ShoeCard({
               className={`w-full bg-white ${large ? 'aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1' : 'aspect-[4/5]'}`}
               fit="contain"
               zoom
+              priority={priority}
             />
           </ShoePhotoTransition>
         </div>
         {/* Exactly two lines for every name, cut with an ellipsis, so the lines below align in a row. */}
-        <span className="mt-3 line-clamp-2 min-h-[2lh] leading-snug font-medium group-hover:underline">{shoe.name}</span>
+        <span className="mt-3 line-clamp-2 min-h-[2lh] leading-snug font-medium decoration-accent pointer-fine:group-hover:underline">{shoe.name}</span>
         {meta && <span className="label mt-1 block min-h-[1lh] text-muted">{metaLine}</span>}
       </Link>
     </li>
@@ -86,7 +90,14 @@ function rhythm(shoes: Shoe[]): Block[] | undefined {
   return blocks
 }
 
-export function ShoeGrid({ shoes, meta = true }: { shoes: Shoe[]; meta?: boolean }) {
+type GridProps = {
+  shoes: Shoe[]
+  meta?: boolean
+  /** How many cards, from the top, load first and skip the fade: those in the first screen. */
+  eager?: number
+}
+
+export function ShoeGrid({ shoes, meta = true, eager = 0 }: GridProps) {
   const grid = 'grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-12'
   const blocks = rhythm(shoes)
 
@@ -97,21 +108,30 @@ export function ShoeGrid({ shoes, meta = true }: { shoes: Shoe[]; meta?: boolean
     return (
       <ul className={`${grid} ${columns}`}>
         {shoes.map((shoe, index) => (
-          <ShoeCard key={shoe.id} shoe={shoe} meta={meta} wideOnPhone={index === 0 && shoes.length % 2 === 1} />
+          <ShoeCard
+            key={shoe.id}
+            shoe={shoe}
+            meta={meta}
+            wideOnPhone={index === 0 && shoes.length % 2 === 1}
+            priority={index < eager}
+          />
         ))}
       </ul>
     )
   }
 
+  // Mirrored: two regular models first, so the large one lands in the right half.
+  const cards = blocks.flatMap((block) => {
+    const regular = block.rest.map((shoe) => ({ shoe, large: false }))
+    if (!block.large) return regular
+    const large = { shoe: block.large, large: true }
+    return block.mirrored ? [...regular.slice(0, 2), large, ...regular.slice(2)] : [large, ...regular]
+  })
   return (
     <ul className={grid}>
-      {blocks.flatMap((block) => {
-        const regular = block.rest.map((shoe) => <ShoeCard key={shoe.id} shoe={shoe} meta={meta} />)
-        if (!block.large) return regular
-        const large = <ShoeCard key={block.large.id} shoe={block.large} meta={meta} large />
-        // Mirrored: two regular models first, so the large one lands in the right half.
-        return block.mirrored ? [...regular.slice(0, 2), large, ...regular.slice(2)] : [large, ...regular]
-      })}
+      {cards.map(({ shoe, large }, index) => (
+        <ShoeCard key={shoe.id} shoe={shoe} meta={meta} large={large} priority={index < eager} />
+      ))}
     </ul>
   )
 }

@@ -54,7 +54,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <div className="mt-10">
         {shoes.length > 0 ? (
-          <ShoeGrid shoes={shoes} />
+          <ShoeGrid shoes={shoes} eager={2} />
         ) : (
           <p className="text-muted">
             Ovde još nema modela. <Link href="/kontakt">Javite nam se</Link> i opišite šta vam treba.
