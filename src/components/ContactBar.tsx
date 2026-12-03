@@ -11,8 +11,7 @@ const SHOW_AFTER = 300
 /**
  * Fixed to the bottom of the screen on phones; the header and footer cover larger screens. It
  * shows once the page is scrolled past its hero, and steps aside while the footer or the page's
- * own inquiry form (#upit) or contact section ([data-contact]) is on screen. Kontakt is the form
- * and the phone already, so not there.
+ * own inquiry form (#upit) is on screen. Kontakt is the form and the phone already, so not there.
  */
 export function ContactBar() {
   const pathname = usePathname()
@@ -38,12 +37,13 @@ export function ContactBar() {
       setCovered(inView.size > 0)
     }
     const footer = new IntersectionObserver(onChange)
-    // A form or contact section counts as in view once it reaches the upper 60% of the screen; a
-    // form just peeking in at the bottom would otherwise hide the bar on short model pages at once.
+    // The form counts as in view once it reaches the upper 60% of the screen; a form just peeking
+    // in at the bottom would otherwise hide the bar on short model pages almost at once.
     const form = new IntersectionObserver(onChange, { rootMargin: '0px 0px -40% 0px' })
     const footerElement = document.querySelector('footer')
     if (footerElement) footer.observe(footerElement)
-    for (const section of document.querySelectorAll('#upit, [data-contact]')) form.observe(section)
+    const formElement = document.getElementById('upit')
+    if (formElement) form.observe(formElement)
 
     return () => {
       window.removeEventListener('scroll', onScroll)

@@ -32,7 +32,7 @@ export const navigation = [
 ] as const
 
 export const home = {
-  title: 'Ručno pravljena obuća po meri',
+  title: 'Ručno pravljene plesne cipele po meri',
   intro: [
     'Radionica Majstor Dane u Beogradu pravi plesne cipele, baletske patike, obuću za gimnastiku, mažoretkinje i folklor, kao i cipele za venčanje.',
     'Svaki par se pravi po meri vašeg stopala, od materijala koji izaberete. U katalogu su modeli koje smo do sada radili. Izaberite jedan i pošaljite upit, a mi ćemo vam se javiti.',
@@ -136,15 +136,6 @@ export const about = {
     'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
     '[TODO: kratka priča o radionici od klijenta: ko radi, od kada, kako izgleda izrada jednog para]',
   ],
-}
-
-/**
- * Workshop photos on Kako naručiti: the cut pieces beside step 3 (choosing the material), and the
- * rest of the making in a strip under step 4.
- */
-export const orderPhotos = {
-  visit: about.process[0],
-  making: about.process.slice(1),
 }
 
 /**
