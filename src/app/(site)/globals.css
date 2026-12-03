@@ -249,3 +249,42 @@
   font-size-adjust: 0.42;
   line-height: 1.15;
 }
+
+/*
+ * Navigation transitions. A model's photo morphs between its card and its page
+ * (ShoePhotoTransition); the rest of the page cross-fades. Ease-out, no overshoot. Clicks pass
+ * through to the new page while it runs. With reduced motion nothing animates: the new page just
+ * appears.
+ */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/*
+ * Photos fade in as they load (Photo; not the priority photo, which is the largest paint). The
+ * frame keeps its size meanwhile, so nothing moves. `fade-photos` comes from the layout's script.
+ */
+.fade-photos img[data-fade]:not([data-loaded]) {
+  opacity: 0;
+}
+
+.fade-photos img[data-fade] {
+  transition:
+    opacity 300ms ease-out,
+    scale 300ms ease-out;
+}

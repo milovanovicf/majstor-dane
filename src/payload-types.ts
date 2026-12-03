@@ -71,6 +71,7 @@ export interface Config {
     categories: Category;
     media: Media;
     users: User;
+    redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,8 +93,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'page-seo': PageSeo;
+  };
+  globalsSelect: {
+    'page-seo': PageSeoSelect<false> | PageSeoSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -172,13 +178,26 @@ export interface Shoe {
    */
   materials?: string[] | null;
   meta?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naziv, kategorija i „· Majstor Dane, Beograd".
+     */
     title?: string | null;
+    /**
+     * Prazno: kratak opis, ili naziv i kategorija sa „ručna izrada po meri, Beograd".
+     */
     description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: prva (naslovna) slika.
+     */
+    image?: (number | null) | Media;
   };
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
+  /**
+   * Deo adrese stranice: mala slova, brojevi i crtice, bez č, ć, š, ž, đ. Pravi se sam od naziva. Ako ga promenite posle objave, stara adresa se sama preusmerava na novu.
+   */
   slug: string;
   /**
    * Istaknut model je prikazan veći u listi modela i ima prednost na početnoj strani.
@@ -211,6 +230,20 @@ export interface Category {
    * Prikazuje se na početnoj strani i u listi kategorija.
    */
   coverImage?: (number | null) | Media;
+  meta?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naziv, kategorija i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: kratak opis, ili naziv i kategorija sa „ručna izrada po meri, Beograd".
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: prva (naslovna) slika.
+     */
+    image?: (number | null) | Media;
+  };
   /**
    * Manji broj se prikazuje ranije.
    */
@@ -219,14 +252,10 @@ export interface Category {
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
-  slug: string;
   /**
-   * Nije obavezno. Ako ostavite prazno, koriste se naziv i kratak opis.
+   * Deo adrese stranice: mala slova, brojevi i crtice, bez č, ć, š, ž, đ. Pravi se sam od naziva. Ako ga promenite posle objave, stara adresa se sama preusmerava na novu.
    */
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-  };
+  slug: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -237,7 +266,7 @@ export interface Category {
 export interface Media {
   id: number;
   /**
-   * Jednom rečenicom opišite šta se vidi, npr. „Crne cipele za tango, štikla 7 cm, pogled sa strane". Čitaju ga pretraživači i slabovidi posetioci.
+   * Obavezno. Jednom rečenicom opišite šta se vidi: model, materijal i boju, npr. „Tango sandala od crnog satena sa kristalima, štikla 7 cm, pogled sa strane". Sam naziv modela nije dovoljan. Čitaju ga pretraživači i slabovidi posetioci.
    */
   alt: string;
   prefix?: string | null;
@@ -312,6 +341,37 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Stare adrese koje vode na nove stranice. Kada promenite adresu (slug) objavljenog modela ili kategorije, preusmerenje se pravi samo.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  /**
+   * Putanja bez domena, npr. /proizvod/zenske-latino-zl003. Kosa crta na kraju i velika slova nisu bitni.
+   */
+  from: string;
+  to?: {
+    type?: ('reference' | 'custom') | null;
+    reference?:
+      | ({
+          relationTo: 'shoes';
+          value: number | Shoe;
+        } | null)
+      | ({
+          relationTo: 'categories';
+          value: number | Category;
+        } | null);
+    /**
+     * Npr. /kontakt ili /modeli.
+     */
+    url?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -350,6 +410,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -412,6 +476,7 @@ export interface ShoesSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        image?: T;
       };
   generateSlug?: T;
   slug?: T;
@@ -430,15 +495,16 @@ export interface CategoriesSelect<T extends boolean = true> {
   parent?: T;
   description?: T;
   coverImage?: T;
-  sortOrder?: T;
-  generateSlug?: T;
-  slug?: T;
   meta?:
     | T
     | {
         title?: T;
         description?: T;
+        image?: T;
       };
+  sortOrder?: T;
+  generateSlug?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -523,6 +589,22 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?:
+    | T
+    | {
+        type?: T;
+        reference?: T;
+        url?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -560,6 +642,152 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Kako se stalne stranice sajta prikazuju u Google pretrazi i kada se podele. Sve je neobavezno.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-seo".
+ */
+export interface PageSeo {
+  id: number;
+  home?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  katalog?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  kakoNaruciti?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  oNama?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  kontakt?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  privatnost?: {
+    /**
+     * Ceo naslov u rezultatima pretrage. Prazno: naslov stranice i „· Majstor Dane, Beograd".
+     */
+    title?: string | null;
+    /**
+     * Prazno: opis koji je napisan uz stranicu.
+     */
+    description?: string | null;
+    /**
+     * Kada se link podeli na Viberu, Fejsbuku… Prazno: logo.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "page-seo_select".
+ */
+export interface PageSeoSelect<T extends boolean = true> {
+  home?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  katalog?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  kakoNaruciti?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  oNama?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  kontakt?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  privatnost?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

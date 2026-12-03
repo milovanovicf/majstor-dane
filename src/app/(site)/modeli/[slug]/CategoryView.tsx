@@ -1,41 +1,26 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
 
+import { JsonLd } from '@/components/JsonLd'
 import { PageHeading } from '@/components/PageHeading'
 import { ShoeGrid } from '@/components/ShoeCard'
-import { allCategorySlugs, categoryBySlug, shoesIn, subcategories } from '@/lib/catalog'
+import { shoesIn, subcategories } from '@/lib/catalog'
+import { breadcrumbJsonLd, categoryTrail } from '@/lib/seo'
+import type { Category } from '@/payload-types'
 
-type Props = { params: Promise<{ slug: string }> }
-
-export async function generateStaticParams() {
-  return (await allCategorySlugs()).map((slug) => ({ slug }))
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const category = await categoryBySlug((await params).slug)
-  if (!category) return {}
-  return {
-    title: category.meta?.title || category.name,
-    description: category.meta?.description || category.description || undefined,
-  }
-}
-
-export default async function CategoryPage({ params }: Props) {
-  const category = await categoryBySlug((await params).slug)
-  if (!category) notFound()
-
+/** A category or subcategory: its models, and links to its subcategories. */
+export async function CategoryView({ category }: { category: Category }) {
   const parent = typeof category.parent === 'object' ? category.parent : undefined
   const [children, shoes] = await Promise.all([subcategories(category.id), shoesIn(category)])
 
   return (
     <div className="mx-auto max-w-[88rem] px-5 pt-12 lg:px-10 lg:pt-16">
+      <JsonLd data={breadcrumbJsonLd(categoryTrail(category))} />
       <nav aria-label="Putanja" className="mb-4 text-small text-muted">
-        <Link href="/katalog">Modeli</Link>
+        <Link href="/modeli">Modeli</Link>
         {parent && (
           <>
             {' / '}
-            <Link href={`/katalog/${parent.slug}`}>{parent.name}</Link>
+            <Link href={`/modeli/${parent.slug}`}>{parent.name}</Link>
           </>
         )}
       </nav>
@@ -46,7 +31,7 @@ export default async function CategoryPage({ params }: Props) {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {children.map((child) => (
               <li key={child.id}>
-                <Link href={`/katalog/${child.slug}`}>{child.name}</Link>
+                <Link href={`/modeli/${child.slug}`}>{child.name}</Link>
               </li>
             ))}
           </ul>
@@ -55,7 +40,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <div className="mt-10">
         {shoes.length > 0 ? (
-          <ShoeGrid shoes={shoes} />
+          <ShoeGrid shoes={shoes} eager={2} />
         ) : (
           <p className="text-muted">
             Ovde još nema modela. <Link href="/kontakt">Javite nam se</Link> i opišite šta vam treba.

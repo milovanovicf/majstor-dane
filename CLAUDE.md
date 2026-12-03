@@ -62,5 +62,11 @@ script font, no stamp.
 heel line drawing (`HeelProfile`) in `src/components/marks.tsx`; models on `card` plates with the
 name in Work Sans 500 and a mono meta line; links underlined with an offset; the active navigation
 item underlined, never boxed; the header is sticky; product photos (model cards,
-category thumbnails) zoom to 1.04 on hover inside their frame (`<Photo zoom>`), other photos don't,
-and nothing zooms with reduced motion.
+category thumbnails) zoom to 1.03 on mouse hover inside their frame (`<Photo zoom>`), and a card's
+name underlines in rose; other photos don't zoom.
+
+**Motion** (all of it; add nothing else): photos fade in on load (300ms, not the priority photo);
+the card hover above; the mobile menu and the bottom bar slide and fade in (200ms); a model's photo
+morphs between its card and its page (view transition, 300ms ease-out, `ShoePhotoTransition`). No
+scroll-triggered reveals, parallax, counters or animation libraries. With reduced motion there are
+no transforms and no morph: content just appears.

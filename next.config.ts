@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
     // Inquiry photos are shrunk in the browser to stay under this; Vercel's own cap is 4.5 MB.
     serverActions: { bodySizeLimit: '4mb' },
   },
+  // Categories lived under /katalog until December 2026; models and categories now share /modeli.
+  async redirects() {
+    return [
+      { source: '/katalog', destination: '/modeli', permanent: true },
+      { source: '/katalog/:slug', destination: '/modeli/:slug', permanent: true },
+    ]
+  },
+  // The admin stays out of search results; robots.ts explains why it isn't blocked there.
+  async headers() {
+    return [{ source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+  },
   images: {
     localPatterns: [
       {

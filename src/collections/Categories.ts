@@ -3,6 +3,7 @@ import type { CollectionConfig, RelationshipFieldSingleValidation, Where } from 
 import { anyone, loggedIn } from '@/access/roles'
 import { nameSlugField } from '@/fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidateSite'
+import { redirectOldSlug } from '@/lib/redirects'
 
 const validateParent: RelationshipFieldSingleValidation = async (value, { id, req }) => {
   if (!value) return true
@@ -46,37 +47,52 @@ export const Categories: CollectionConfig = {
     defaultColumns: ['name', 'parent', 'sortOrder'],
     listSearchableFields: ['name'],
   },
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: {
+    beforeChange: [redirectOldSlug('categories')],
+    afterChange: [revalidateAfterChange],
+    afterDelete: [revalidateAfterDelete],
+  },
+  // The SEO tab is added by the SEO plugin (payload.config.ts).
   fields: [
-    { name: 'name', type: 'text', label: 'Naziv', required: true },
     {
-      name: 'parent',
-      type: 'relationship',
-      relationTo: 'categories',
-      label: 'Nadređena kategorija',
-      admin: {
-        description:
-          'Ostavite prazno za glavnu kategoriju (npr. „Ženske"). Za podkategoriju izaberite glavnu (npr. „Tango" pod „Ženske").',
-      },
-      filterOptions: ({ id }) => {
-        const topLevel: Where = { parent: { exists: false } }
-        return id ? { and: [topLevel, { id: { not_equals: id } }] } : topLevel
-      },
-      validate: validateParent,
-    },
-    {
-      name: 'description',
-      type: 'textarea',
-      label: 'Kratak opis',
-      maxLength: 300,
-      admin: { description: 'Jedna do dve rečenice iznad liste modela.' },
-    },
-    {
-      name: 'coverImage',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'Naslovna slika',
-      admin: { description: 'Prikazuje se na početnoj strani i u listi kategorija.' },
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Osnovno',
+          fields: [
+            { name: 'name', type: 'text', label: 'Naziv', required: true },
+            {
+              name: 'parent',
+              type: 'relationship',
+              relationTo: 'categories',
+              label: 'Nadređena kategorija',
+              admin: {
+                description:
+                  'Ostavite prazno za glavnu kategoriju (npr. „Ženske"). Za podkategoriju izaberite glavnu (npr. „Tango" pod „Ženske").',
+              },
+              filterOptions: ({ id }) => {
+                const topLevel: Where = { parent: { exists: false } }
+                return id ? { and: [topLevel, { id: { not_equals: id } }] } : topLevel
+              },
+              validate: validateParent,
+            },
+            {
+              name: 'description',
+              type: 'textarea',
+              label: 'Kratak opis',
+              maxLength: 300,
+              admin: { description: 'Jedna do dve rečenice iznad liste modela.' },
+            },
+            {
+              name: 'coverImage',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Naslovna slika',
+              admin: { description: 'Prikazuje se na početnoj strani i u listi kategorija.' },
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'sortOrder',
@@ -90,17 +106,5 @@ export const Categories: CollectionConfig = {
       },
     },
     nameSlugField(),
-    {
-      name: 'meta',
-      type: 'group',
-      label: 'SEO',
-      admin: {
-        description: 'Nije obavezno. Ako ostavite prazno, koriste se naziv i kratak opis.',
-      },
-      fields: [
-        { name: 'title', type: 'text', label: 'Naslov za Google', maxLength: 70 },
-        { name: 'description', type: 'textarea', label: 'Opis za Google', maxLength: 160 },
-      ],
-    },
   ],
 }

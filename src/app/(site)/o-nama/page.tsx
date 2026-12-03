@@ -5,10 +5,15 @@ import { Stitch } from '@/components/marks'
 import { Photo } from '@/components/Photo'
 import { about } from '@/content/site'
 import { photosByName } from '@/lib/catalog'
+import { fixedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'O radionici',
-  description: 'Radionica Majstor Dane u Beogradu: ručna izrada plesne i stilske obuće po meri.',
+export function generateMetadata(): Promise<Metadata> {
+  return fixedPageMetadata('oNama', {
+    title: 'O radionici',
+    description:
+      'Radionica Majstor Dane u Beogradu ručno pravi plesnu, baletsku i stilsku obuću po meri. Pogledajte kako nastaje jedan par, od kroja do đona.',
+    path: '/o-nama',
+  })
 }
 
 const photoNames = [...Object.values(about.photos), ...about.process.map((step) => step.photo)]
@@ -92,7 +97,7 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-5 text-muted">[TODO: naziv novina, godina i jedna rečenica iz članka]</p>
           <p className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/katalog" className="button">
+            <Link href="/modeli" className="button">
               Pogledajte modele
             </Link>
             <Link href="/kontakt" className="font-medium">

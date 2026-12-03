@@ -1,9 +1,11 @@
-import { notFound } from 'next/navigation'
+import { redirectOrNotFound } from '@/lib/catalog'
 
 /**
- * Unmatched URLs land here so they get the site's 404 inside the site layout. Milestone 5 looks up
- * one-off redirects for old URLs here before giving up.
+ * Unmatched URLs land here: an old address (the previous site's /proizvod/… and
+ * /kategorija-proizvoda/…, renamed models) gets its permanent redirect from the admin's
+ * "Preusmerenja"; anything else gets the site's 404 inside the site layout.
  */
-export default function UnknownPage() {
-  notFound()
+export default async function UnknownPage({ params }: { params: Promise<{ unknown: string[] }> }) {
+  const { unknown } = await params
+  return redirectOrNotFound(`/${unknown.join('/')}`)
 }

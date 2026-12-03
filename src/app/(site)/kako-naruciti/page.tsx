@@ -3,10 +3,15 @@ import type { Metadata } from 'next'
 import { Stitch } from '@/components/marks'
 import { PageHeading } from '@/components/PageHeading'
 import { faq, orderSteps } from '@/content/site'
+import { fixedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: 'Kako naručiti',
-  description: 'Kako izgleda porudžbina obuće po meri, od izbora modela do preuzimanja.',
+export function generateMetadata(): Promise<Metadata> {
+  return fixedPageMetadata('kakoNaruciti', {
+    title: 'Kako naručiti cipele po meri',
+    description:
+      'Porudžbina u četiri koraka: izaberete model, javite nam se, dođete u radionicu u Beogradu na uzimanje mera, a mi pravimo par po vašoj meri.',
+    path: '/kako-naruciti',
+  })
 }
 
 // Unanswered questions are shown everywhere but on the live site, so the client can see what's missing.

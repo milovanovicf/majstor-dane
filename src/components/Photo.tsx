@@ -21,10 +21,13 @@ type Props = {
 /**
  * Serves the sizes Payload already generated on upload, so Vercel's image optimizer (billed per
  * image) isn't needed. `className` sizes the frame. With `zoom`, the photo grows slightly inside it
- * when it, or the link around it (`group`), is hovered.
+ * when it, or the link around it (`group`), is hovered with a mouse.
  */
 const zoomClass =
-  'transition-transform duration-500 ease-out group-hover:scale-[1.04] hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:hover:scale-100'
+  'transition-[scale,opacity] duration-300 ease-out motion-safe:pointer-fine:group-hover:scale-[1.03] motion-safe:pointer-fine:hover:scale-[1.03]'
+
+/** The main photo on a model's page; the page preloads it with the same sizes. */
+export const galleryPhotoSizes = '(min-width: 64rem) 55vw, 100vw'
 
 /** The generated sizes as a srcset, and the file for browsers without srcset support. */
 export function sourcesOf(image: Media) {
@@ -56,6 +59,10 @@ export function Photo({ image, sizes, className = '', priority = false, zoom = f
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
         decoding="async"
+        // Fades in once loaded (globals.css); the priority photo is the largest paint and doesn't wait.
+        data-fade={priority ? undefined : ''}
+        // The layout's script marks the photo as loaded before React hydrates it.
+        suppressHydrationWarning
         className={`block size-full ${fit === 'contain' ? 'absolute inset-0 object-contain' : 'object-cover'} ${zoom ? zoomClass : ''}`}
         style={
           position

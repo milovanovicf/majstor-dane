@@ -1,5 +1,11 @@
 import { Fraunces, Great_Vibes, IBM_Plex_Mono, Work_Sans } from 'next/font/google'
 
+/*
+ * The script (home hero line only) isn't preloaded, so it doesn't compete with the hero photo on
+ * every other page. The mono stays preloaded: its labels sit in the home hero, and swapping it
+ * late shifted the text below.
+ */
+
 // Headings. Variable: weight and optical size come from one file per subset.
 export const display = Fraunces({
   subsets: ['latin', 'latin-ext'],
@@ -13,6 +19,7 @@ export const script = Great_Vibes({
   display: 'swap',
   weight: '400',
   variable: '--font-great-vibes',
+  preload: false,
 })
 // Text and interface.
 export const body = Work_Sans({

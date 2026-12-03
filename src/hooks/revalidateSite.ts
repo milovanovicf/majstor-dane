@@ -1,5 +1,5 @@
 import { revalidatePath } from 'next/cache'
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterChangeHook } from 'payload'
 
 /**
  * The catalog is small and changes a few times a week, so any change rebuilds every public page
@@ -19,6 +19,11 @@ export const revalidateAfterChange: CollectionAfterChangeHook = ({ doc, previous
 }
 
 export const revalidateAfterDelete: CollectionAfterDeleteHook = ({ doc, context }) => {
+  revalidateSite(context)
+  return doc
+}
+
+export const revalidateGlobal: GlobalAfterChangeHook = ({ doc, context }) => {
   revalidateSite(context)
   return doc
 }

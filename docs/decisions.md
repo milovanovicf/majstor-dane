@@ -31,7 +31,7 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 ## Milestone 3
 
 - **Design direction** approved: warm off-white `#F5F1E8`, text `#2B2824`, secondary `#6B635A`, one oxblood accent `#7A3B2A`, `#D9D1C3` lines instead of shadows, no dark mode. Source Sans 3 for text, Literata for headings, self-hosted via `next/font`. Corners 0–2px. Every page is checked against `docs/anti-ai-checklist.md`.
-- **URLs:** `/katalog` (all categories), `/katalog/<slug>` (category or subcategory), `/modeli/<slug>`, `/kako-naruciti`, `/o-nama`, `/kontakt`, `/politika-privatnosti`.
+- **URLs:** `/modeli` (all categories), `/modeli/<slug>` (a category, subcategory or model), `/kako-naruciti`, `/o-nama`, `/kontakt`, `/politika-privatnosti`. Categories and models share one prefix so the address matches the menu ("Modeli"); models stay flat, not under their category, because a model can be in several categories and its address must not change when it moves. A slug is therefore unique across both collections (checked in `src/fields/slug.ts`). Until 2026-12-03 categories were at `/katalog/<slug>`; those 308 to `/modeli/<slug>` (`next.config.ts`).
 - **Contact details** come from the old site's Kontakt page. Viber and WhatsApp use the mobile number until the client confirms.
 - **Revalidation:** catalog pages are prerendered. Any published change to a model, category or image calls `revalidatePath('/', 'layout')`, so every page rebuilds on its next visit. Draft-only saves don't. Simpler than tracking which page shows which model, and cheap at this catalog size.
 - **Images** use the sizes Payload makes on upload (`<img srcset>`), not `next/image`, so there are no Vercel image-optimization charges.
@@ -69,3 +69,14 @@ Changes to `brief.md` agreed with the client developer. Newest last.
 - **Bottom bar on phones** (2026-12-03): two buttons, "Pozovi" and "Pošaljite upit" (the model's own form on a model page, Kontakt elsewhere). Viber and WhatsApp moved to the mobile menu, the footer and Kontakt. The bar appears after the home hero (300px elsewhere), steps aside while the footer or the model page's form is on screen, and is not shown on Kontakt.
 - **Kako naručiti** (2026-12-03): the steps are text only (photos beside some steps were tried and dropped as inconsistent). "Česta pitanja" lists five questions whose answers are TODOs for the client; on the live site (`VERCEL_ENV=production`) only answered questions show, so the section stays hidden until one is answered. The "Niste sigurni koji model?" box is removed, since the footer already has the phone, Viber, WhatsApp and the inquiry button, and so is the out-of-town note, since the questions cover the number of visits and shipping.
 - **One footer** (2026-12-03): every page, Kontakt included, has the same full footer; the compact footer is gone.
+
+## SEO, transitions and motion (2026-12-03)
+
+- **Titles:** "%s · Majstor Dane, Beograd" from the layout. A title written in the admin is the whole title (the counter measures what Google shows). Fallbacks: a model is "Naziv · Kategorija", a subcategory "Latino, ženske".
+- **SEO fields** come from `@payloadcms/plugin-seo` (title, description, image, with its length counter and "generate" buttons that fill in the fallback). Models and categories get an SEO tab; the fixed pages, whose text is code, get one global, "Stranice (SEO)". The old `meta.title`/`meta.description` columns are the plugin's, so nothing written there was lost.
+- **No SiteSettings global:** the workshop's name, address, hours and phone stay in `src/content/site.ts`, and the ShoeStore JSON-LD reads them from there. Hours there now also carry `opens`/`closes`/`dayOfWeek`.
+- **Product JSON-LD** has an `AggregateOffer` only when "Cena od" is filled in; no ratings or reviews.
+- **Redirects:** see `docs/redirects.md`. They are 308, the status Next.js gives a permanent redirect from a page; Google treats it like 301.
+- **Analytics:** Vercel Web Analytics, see `docs/analytics.md`. Custom events need the Pro plan.
+- **Fonts:** Great Vibes (the home hero line only) is no longer preloaded, so it doesn't compete with the largest paint on other pages. IBM Plex Mono stays preloaded: left out, its late swap shifted the home hero text.
+- **Motion:** photo fade-in, card hover (1.03, rose underline, mouse only), menu and bottom bar entrance, and the photo morph; the rules are in `CLAUDE.md`. Browser back doesn't morph (React renders a popstate navigation synchronously to keep the scroll position).
