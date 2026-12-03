@@ -182,7 +182,7 @@ export default async function HomePage() {
           <h2 id="tradicija" className="mt-8 text-h2">
             Ručna izrada, par po par
           </h2>
-          <p className="mt-5 text-body-lg">{about.paragraphs[0]}</p>
+          <p className="mt-5 text-body-lg">{about.text.intro}</p>
           <figure className="mt-8 flex items-center gap-4">
             <Photo image={photo(home.photos.mark)} sizes="6rem" className="aspect-square w-20 shrink-0" />
             <figcaption className="text-small text-muted">Znak radionice, utisnut u uložak.</figcaption>

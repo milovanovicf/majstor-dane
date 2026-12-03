@@ -22,9 +22,11 @@ export default async function AboutPage() {
       <section className="mx-auto grid max-w-[88rem] gap-10 px-5 pt-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-16 lg:px-10 lg:pt-16">
         <div>
           <h1 className="text-h1">O radionici</h1>
-          <p className="mt-6 text-body-lg">{about.paragraphs[0]}</p>
-          <p className="mt-4">{about.paragraphs[1]}</p>
-          <p className="mt-4 text-small text-muted">{about.paragraphs[2]}</p>
+          <p className="mt-6 text-body-lg">{about.text.intro}</p>
+          <p className="mt-4">{about.text.measure}</p>
+          <p className="mt-4">{about.text.range}</p>
+          <p className="mt-4">{about.text.schools}</p>
+          <p className="mt-4 text-small text-muted">{about.text.story}</p>
           <p className="mt-10 flex items-end gap-4">
             <span className="font-display font-medium text-display text-accent">20</span>
             <span className="pb-2 leading-snug">

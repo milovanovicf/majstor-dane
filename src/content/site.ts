@@ -131,11 +131,18 @@ export const about = {
     { photo: 'radionica-kristali', caption: 'Ukrasi', text: 'Kristali i ukrasi se postavljaju ručno, jedan po jedan.' },
     { photo: 'radionica-brusenje', caption: 'Đon', text: 'Đon se lepi i brusi na meru.' },
   ],
-  paragraphs: [
-    'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
-    'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
-    '[TODO: kratka priča o radionici od klijenta: ko radi, od kada, kako izgleda izrada jednog para]',
-  ],
+  /**
+   * The facts from the old site's "O nama" (majstordane.com, December 2026), without its
+   * marketing lines ("nesputanost duha", "velikani", "iskustvo"), which the checklist rules out.
+   */
+  text: {
+    intro: 'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
+    measure: 'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
+    range:
+      'Pravimo plesne cipele za latino, tango i karakterne plesove, baletske patike (meke, za klasični balet, i za džez balet), cipele za venčanje i maturu, i obuću za film i pozorište.',
+    schools: 'Radimo za veliki broj plesnih i baletskih škola.',
+    story: '[TODO: kratka priča o radionici od klijenta: ko radi, od kada, kako izgleda izrada jednog para]',
+  },
 }
 
 /**
