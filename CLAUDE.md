@@ -7,10 +7,11 @@ reasons are in `docs/decisions.md`; every public page is still checked against
 `docs/anti-ai-checklist.md`.
 
 **Colours** (`src/app/(site)/globals.css`): page `paper #f3eee4`, raised `card #fbf8f2`, text
-`ink #2a2521`, secondary `muted #6d6359`, one accent `accent #7a3b2a` (oxblood), rules
-`line #d6ccbb`, fills `sand #dfd5cc` (primary buttons with ink text, the footer contact band,
-the phone bar's inquiry button). Dark bands use `ink`. The oxblood `accent` is for small text
-accents only (eyebrows, numerals, the active-nav underline), never a fill. No gradients, no
+`ink #2a2521`, secondary `muted #6d6359`, one accent `accent #8e4b55` (stara ruža, a muted dusty
+rose; `accent-strong #7a3d47` for its hover), rules `line #d6ccbb`, the footer background
+`sand #dfd5cc`. The accent is used for small text accents (eyebrows, numerals, the active-nav
+underline, the stitch, the heel drawing) and as the primary button's fill; nowhere else, and never
+hardcoded. Rose on paper and paper on rose are 5.5:1 (AA). Dark bands use `ink`. No gradients, no
 shadows, corners 0–2px.
 
 **Fonts** (`src/app/(site)/fonts.ts`, `next/font/google`, `latin` + `latin-ext`,
@@ -28,7 +29,12 @@ shadows, corners 0–2px.
   `font-bold` (those weights aren't loaded and would be faked).
 - `font-mono`: **IBM Plex Mono** 500 only, through the `.label` class (small, uppercase,
   letter-spaced). Sparingly: an eyebrow above some section headings (not all), model meta lines
-  (category · od price), category counts. The header phone number is a quiet outlined button in Work Sans 500.
+  (category · od price), category counts. The header phone number is a small secondary button.
+
+**Buttons:** one set of classes in `globals.css`. `.button` is the primary (rose fill, paper text,
+`accent-strong` on hover, an ink focus ring) and is always the stronger of the two on a page;
+`.button button-secondary` is outlined in ink; `.button-sm` is the smaller size. No one-off
+button styles.
 
 **Type scale** (Tailwind tokens; use only these, no `text-[…]` sizes):
 

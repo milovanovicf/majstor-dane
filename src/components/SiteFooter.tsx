@@ -45,7 +45,7 @@ export function SiteFooter() {
             <p className="mt-6">
               <Link
                 href="/kontakt#upit"
-                className="inline-flex min-h-12 items-center border border-ink px-6 font-medium no-underline hover:bg-ink hover:text-paper"
+                className="button"
               >
                 Pošaljite upit
               </Link>

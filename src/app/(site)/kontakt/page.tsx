@@ -40,10 +40,10 @@ export default function ContactPage() {
             <a href={`tel:${contact.landline.tel}`}>{contact.landline.display}</a> (fiksni)
           </p>
           <p className="mt-5 flex flex-wrap gap-3">
-            <a href={viberHref} className="button button-quiet">
+            <a href={viberHref} className="button button-secondary">
               Viber
             </a>
-            <a href={whatsappHref} className="button button-quiet">
+            <a href={whatsappHref} className="button button-secondary">
               WhatsApp
             </a>
           </p>

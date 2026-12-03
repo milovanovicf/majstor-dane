@@ -23,7 +23,7 @@ export function ContactBar() {
       <a href={whatsappHref} className={`${item} border-l border-line`}>
         WhatsApp
       </a>
-      <a href={inquiryHref} className={`${item} bg-sand text-ink`}>
+      <a href={inquiryHref} className={`${item} bg-accent text-paper`}>
         Pošaljite upit
       </a>
     </nav>

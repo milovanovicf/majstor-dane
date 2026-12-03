@@ -51,7 +51,7 @@ export default function HowToOrderPage() {
             <Link href="/kontakt#upit" className="button">
               Pošaljite upit
             </Link>
-            <a href={`tel:${contact.mobile.tel}`} className="button button-quiet">
+            <a href={`tel:${contact.mobile.tel}`} className="button button-secondary">
               Dogovorite dolazak
             </a>
           </p>

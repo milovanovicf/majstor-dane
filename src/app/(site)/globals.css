@@ -6,9 +6,12 @@
   --color-card: #fbf8f2;
   --color-ink: #2a2521;
   --color-muted: #6d6359;
-  --color-accent: #7a3b2a;
+  /* Stara ruža, a muted dusty rose: small text accents and the primary button's fill. */
+  --color-accent: #8e4b55;
+  /* The primary button on hover. */
+  --color-accent-strong: #7a3d47;
   --color-line: #d6ccbb;
-  /* Fills: the primary button, the footer contact band, the phone bar's inquiry button. */
+  /* The footer's background. */
   --color-sand: #dfd5cc;
   --color-white: #ffffff;
 
@@ -152,18 +155,54 @@
     text-transform: uppercase;
   }
 
+  /*
+   * The one button. `.button` alone is the primary: a rose fill with light text, the stronger of
+   * the two on every page. `.button-secondary` is outlined in ink. `.button-sm` is the header's
+   * smaller size. Links and <button>s both use these classes; no one-off button styles.
+   */
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 3rem;
     padding: 0 1.25rem;
+    border: 1px solid var(--color-accent);
     border-radius: var(--radius-sm);
-    background: var(--color-sand);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-paper);
     font-weight: 500;
     text-decoration: none;
-    transition: background-color 150ms;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms;
+  }
+
+  .button:hover {
+    border-color: var(--color-accent-strong);
+    background: var(--color-accent-strong);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .button-secondary {
+    border-color: var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .button-sm {
+    min-height: 2.75rem;
+    padding: 0 1rem;
   }
 
   .field-input {
@@ -185,21 +224,6 @@
     cursor: wait;
   }
 
-  .button:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
-
-  .button-quiet {
-    background: transparent;
-    color: var(--color-ink);
-    border: 1px solid var(--color-ink);
-  }
-
-  .button-quiet:hover {
-    background: var(--color-ink);
-    color: var(--color-paper);
-  }
 }
 
 /*

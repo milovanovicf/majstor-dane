@@ -23,7 +23,7 @@ export async function SiteHeader() {
           <Logo className="h-10 lg:h-12" />
         </Link>
         <MainNav categories={menu} />
-        <a href={`tel:${contact.mobile.tel}`} className="button button-quiet hidden min-h-11 px-4 whitespace-nowrap lg:inline-flex">
+        <a href={`tel:${contact.mobile.tel}`} className="button button-secondary button-sm hidden whitespace-nowrap lg:inline-flex">
           {contact.mobile.display}
         </a>
       </div>
