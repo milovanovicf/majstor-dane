@@ -7,6 +7,7 @@ import type { Shoe } from '@/payload-types'
 
 import { Photo } from './Photo'
 import { formatPrice } from './price'
+import { ShoePhotoTransition } from './ShoePhotoTransition'
 
 
 /**
@@ -37,13 +38,15 @@ export function ShoeCard({
     <li className={`flex flex-col ${span}`}>
       <Link href={`/modeli/${shoe.slug}`} className="group flex flex-1 flex-col no-underline">
         <div className={`border border-line bg-card p-3 lg:p-4 ${large ? 'lg:flex lg:flex-1 lg:flex-col' : ''}`}>
-          <Photo
-            image={coverOf(shoe)}
-            sizes={large ? '(min-width: 64rem) 46vw, 100vw' : wideOnPhone ? '(min-width: 64rem) 22vw, 100vw' : '(min-width: 64rem) 22vw, 46vw'}
-            className={`w-full bg-white ${large ? 'aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1' : 'aspect-[4/5]'}`}
-            fit="contain"
-            zoom
-          />
+          <ShoePhotoTransition slug={shoe.slug}>
+            <Photo
+              image={coverOf(shoe)}
+              sizes={large ? '(min-width: 64rem) 46vw, 100vw' : wideOnPhone ? '(min-width: 64rem) 22vw, 100vw' : '(min-width: 64rem) 22vw, 46vw'}
+              className={`w-full bg-white ${large ? 'aspect-[4/5] lg:aspect-auto lg:min-h-0 lg:flex-1' : 'aspect-[4/5]'}`}
+              fit="contain"
+              zoom
+            />
+          </ShoePhotoTransition>
         </div>
         {/* Exactly two lines for every name, cut with an ellipsis, so the lines below align in a row. */}
         <span className="mt-3 line-clamp-2 min-h-[2lh] leading-snug font-medium group-hover:underline">{shoe.name}</span>

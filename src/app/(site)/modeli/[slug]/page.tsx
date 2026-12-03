@@ -70,7 +70,7 @@ export default async function ShoePage({ params }: Props) {
       )}
 
       <div className="grid gap-8 lg:grid-cols-[11fr_9fr] lg:gap-12">
-        <ShoeGallery images={images} />
+        <ShoeGallery images={images} slug={shoe.slug} />
 
         <div className="lg:pt-2">
           {category && (
