@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import type { Media } from '@/payload-types'
 
@@ -26,6 +26,22 @@ export function PhotoCarousel({
   inset?: string
 }) {
   const [progress, setProgress] = useState({ start: 0, size: 1 })
+  const rowRef = useRef<HTMLUListElement>(null)
+  const measure = (row: HTMLUListElement) => {
+    const { scrollLeft, scrollWidth, clientWidth } = row
+    setProgress({ start: scrollLeft / scrollWidth, size: clientWidth / scrollWidth })
+  }
+
+  // Measured on load and whenever the row changes size (photos arriving, a resized window), not
+  // only on scroll: until then the bar would show the whole row as in view.
+  useEffect(() => {
+    const row = rowRef.current
+    if (!row) return
+    const observer = new ResizeObserver(() => measure(row))
+    observer.observe(row)
+    for (const item of row.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [slides])
 
   return (
     <section
@@ -34,10 +50,8 @@ export function PhotoCarousel({
       className={inset}
     >
       <ul
-        onScroll={(event) => {
-          const { scrollLeft, scrollWidth, clientWidth } = event.currentTarget
-          setProgress({ start: scrollLeft / scrollWidth, size: clientWidth / scrollWidth })
-        }}
+        ref={rowRef}
+        onScroll={(event) => measure(event.currentTarget)}
         className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] motion-safe:scroll-smooth lg:gap-6"
       >
         {slides.map((slide, index) => (
