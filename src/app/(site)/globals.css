@@ -226,6 +226,12 @@
 
 }
 
+/* The Kontakt map's tiles in the page's tone: muted and a little warm. Only the tiles, not the pin,
+ * the attribution or the zoom buttons. */
+.workshop-map-tiles {
+  filter: grayscale(0.85) sepia(0.25) brightness(1.03) contrast(0.92);
+}
+
 /*
  * The script, used only for the home page's hero line (the logo is an image). Outside any layer
  * so it wins over the heading weight and the size utilities' letter-spacing: script letters join,
