@@ -1,0 +1,22 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import type { ReactNode } from 'react'
+
+/** Pages that already show the phone and contact details large get only the footer's bottom row. */
+const compactOn = ['/kontakt']
+
+/**
+ * The footer's frame. The full footer has the contact band above the bottom row; the compact one
+ * (on Kontakt) has the bottom row alone, on the same sand background.
+ */
+export function SiteFooterFrame({ band, bottom }: { band: ReactNode; bottom: ReactNode }) {
+  const compact = compactOn.includes(usePathname())
+  return (
+    // Below a page that ends in a coloured band, the footer starts right at its edge.
+    <footer className="mt-24 bg-sand pb-14 lg:pb-0 [main:has(>section.bg-card:last-child)+&]:mt-0">
+      {!compact && band}
+      <div className={compact ? 'pt-12' : undefined}>{bottom}</div>
+    </footer>
+  )
+}
