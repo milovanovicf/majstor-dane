@@ -10,7 +10,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: process.env.NEXT_PUBLIC_SERVER_URL ? new URL(process.env.NEXT_PUBLIC_SERVER_URL) : undefined,
-  title: { default: 'Majstor Dane · ručno pravljena obuća po meri', template: '%s · Majstor Dane' },
+  title: { default: 'Majstor Dane · ručno pravljene plesne cipele po meri', template: '%s · Majstor Dane' },
   description:
     'Plesne cipele, baletske patike, obuća za gimnastiku, mažoretkinje i folklor. Pravimo po meri u radionici u Beogradu.',
 }
