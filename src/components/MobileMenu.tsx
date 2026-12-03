@@ -11,7 +11,7 @@ import { isActive, type MenuCategory } from './MainNav'
 const focusable = 'a[href], button:not([disabled])'
 
 /**
- * Phones only: the "Meni" button in the header and the full-screen panel it opens below the
+ * Phones only: the menu (burger) button in the header and the full-screen panel it opens below the
  * header row. The panel holds the main links, the model categories under "Modeli", and the
  * phone, Viber, WhatsApp, address and hours.
  */
@@ -89,9 +89,12 @@ export function MobileMenu({ categories, onOpenChange }: { categories: MenuCateg
           setModelsOpen(isActive('/katalog', pathname))
           setOpenOn(pathname)
         }}
-        className="-mr-3 min-h-11 px-3 font-medium"
+        aria-label={open ? 'Zatvori meni' : 'Meni'}
+        className="-mr-2.5 flex size-11 items-center justify-center"
       >
-        {open ? 'Zatvori' : 'Meni'}
+        <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5">
+          {open ? <path d="M5.5 5.5 18.5 18.5M18.5 5.5 5.5 18.5" /> : <path d="M3.5 7h17M3.5 12h17M3.5 17h17" />}
+        </svg>
       </button>
 
       <div
