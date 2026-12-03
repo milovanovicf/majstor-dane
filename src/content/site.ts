@@ -32,7 +32,7 @@ export const navigation = [
 ] as const
 
 export const home = {
-  title: 'Ručno pravljena obuća po meri',
+  title: 'Ručno pravljene plesne cipele po meri',
   intro: [
     'Radionica Majstor Dane u Beogradu pravi plesne cipele, baletske patike, obuću za gimnastiku, mažoretkinje i folklor, kao i cipele za venčanje.',
     'Svaki par se pravi po meri vašeg stopala, od materijala koji izaberete. U katalogu su modeli koje smo do sada radili. Izaberite jedan i pošaljite upit, a mi ćemo vam se javiti.',
@@ -89,13 +89,6 @@ export const orderSteps = [
   },
 ] as const
 
-/** For customers who live outside Belgrade. */
-export const travelNote = {
-  title: 'Dolazite iz drugog grada ili iz inostranstva?',
-  text: 'Dobrodošli ste. Mere uzimamo u radionici, pa nam se javite pre puta da zajedno dogovorimo dolazak.',
-  todo: '[TODO: broj dolazaka (mere, proba, preuzimanje?) i da li se gotove cipele šalju poštom]',
-}
-
 export const inquiry = {
   // [TODO: za koliko dana radionica odgovara na upit]
   replyTime: 'Javićemo vam se da dogovorimo vaš dolazak u radionicu. [TODO: rok za odgovor]',
@@ -105,7 +98,7 @@ export const inquiry = {
     text: [
       'Dobar dan,',
       '',
-      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se e-mailom, ili telefonom ako ste ga naveli, da dogovorimo vaš dolazak u radionicu. Mere uzimamo kod nas, a tada zajedno biramo i materijal, visinu štikle i boju. [TODO: rok za odgovor]`,
+      `primili smo vaš upit${modelName ? ` za model ${modelName}` : ''}. Javićemo vam se da dogovorimo vaš dolazak u radionicu. Mere uzimamo kod nas, a tada zajedno biramo i materijal, visinu štikle i boju. [TODO: rok za odgovor]`,
       '',
       `Ako želite nešto da dodate, odgovorite na ovu poruku ili nas pozovite na ${contact.mobile.display}.`,
       `Radno vreme: ${contact.hours.map((row) => `${row.days.toLowerCase()} ${row.time}`).join(', ')}.`,
@@ -131,12 +124,31 @@ export const about = {
     { photo: 'radionica-kristali', caption: 'Ukrasi', text: 'Kristali i ukrasi se postavljaju ručno, jedan po jedan.' },
     { photo: 'radionica-brusenje', caption: 'Đon', text: 'Đon se lepi i brusi na meru.' },
   ],
-  paragraphs: [
-    'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
-    'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
-    '[TODO: kratka priča o radionici od klijenta: ko radi, od kada, kako izgleda izrada jednog para]',
-  ],
+  /**
+   * The facts from the old site's "O nama" (majstordane.com, December 2026), without its
+   * marketing lines ("nesputanost duha", "velikani", "iskustvo"), which the checklist rules out.
+   */
+  text: {
+    intro: 'Firma Majstor Dane se bavi ručnom proizvodnjom unikatne, stilske i plesne obuće.',
+    measure: 'Obuća se pravi prema merama vašeg stopala i od materijala po vašoj želji.',
+    range:
+      'Pravimo plesne cipele za latino, tango i karakterne plesove, baletske patike (meke, za klasični balet, i za džez balet), cipele za venčanje i maturu, i obuću za film i pozorište.',
+    schools: 'Radimo za veliki broj plesnih i baletskih škola.',
+    story: '[TODO: kratka priča o radionici od klijenta: ko radi, od kada, kako izgleda izrada jednog para]',
+  },
 }
+
+/**
+ * "Česta pitanja" on Kako naručiti. Answers come from the workshop; never fill them in here.
+ * In production only answered questions are listed, and the section is left out while none is.
+ */
+export const faq = [
+  { question: 'Koliko traje izrada?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Da li treba da zakažem dolazak?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Koliko puta treba da dođem?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Da li šaljete gotove cipele u drugi grad ili inostranstvo?', answer: '[TODO: odgovor radionice]' },
+  { question: 'Kako se plaća?', answer: '[TODO: odgovor radionice]' },
+]
 
 export const privacy = {
   updated: '[TODO: datum]',
@@ -147,7 +159,7 @@ export const privacy = {
     },
     {
       title: 'Koje podatke prikupljamo',
-      text: 'Kada pošaljete upit: ime, e-mail, telefon ako ga navedete, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
+      text: 'Kada pošaljete upit: ime, telefon, e-mail ako ga navedete, željeni model, poruku i fotografije ako ih priložite. Ne koristimo kolačiće za praćenje.',
     },
     {
       title: 'Zašto',

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { InquiryForm } from '@/components/InquiryForm'
 import { PageHeading } from '@/components/PageHeading'
+import { WorkshopMap } from '@/components/WorkshopMap'
 import { contact, viberHref, whatsappHref } from '@/content/site'
 
 export const metadata: Metadata = {
@@ -10,7 +11,6 @@ export const metadata: Metadata = {
 }
 
 const { lat, lon } = contact.location
-const mapEmbed = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - 0.006}%2C${lat - 0.0025}%2C${lon + 0.006}%2C${lat + 0.0025}&layer=mapnik&marker=${lat}%2C${lon}`
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contact.street}, ${contact.city}`)}`
 
 export default function ContactPage() {
@@ -40,10 +40,10 @@ export default function ContactPage() {
             <a href={`tel:${contact.landline.tel}`}>{contact.landline.display}</a> (fiksni)
           </p>
           <p className="mt-5 flex flex-wrap gap-3">
-            <a href={viberHref} className="button button-quiet">
+            <a href={viberHref} className="button button-secondary">
               Viber
             </a>
-            <a href={whatsappHref} className="button button-quiet">
+            <a href={whatsappHref} className="button button-secondary">
               WhatsApp
             </a>
           </p>
@@ -75,12 +75,11 @@ export default function ContactPage() {
             <p className="mt-1 text-body-lg">
               {contact.street}, {contact.city}
             </p>
-            {/* The map in the page's colours: muted, a little warm, framed like the photos. */}
-            <iframe
-              title={`Mapa: ${contact.street}, ${contact.city}`}
-              src={mapEmbed}
-              loading="lazy"
-              className="mt-4 min-h-80 w-full flex-1 border border-line [filter:grayscale(0.6)_sepia(0.2)]"
+            <WorkshopMap
+              lat={lat}
+              lon={lon}
+              label={`${contact.street}, ${contact.city}`}
+              className="mt-4 min-h-80 w-full flex-1 border border-line bg-card"
             />
             <p className="mt-3">
               <a href={mapLink}>Otvori u Google mapama</a>

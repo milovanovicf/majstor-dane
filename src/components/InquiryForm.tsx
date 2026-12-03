@@ -116,7 +116,7 @@ export function InquiryForm({ shoe }: Props) {
         <p className="font-display font-medium text-h3">Upit je poslat. Hvala.</p>
         <p className="mt-2">{copy.replyTime}</p>
         <p className="mt-2 text-muted">
-          Poslali smo vam potvrdu na e-mail. Hitno? Pozovite{' '}
+          {state.confirmed && 'Poslali smo vam potvrdu na e-mail. '}Hitno? Pozovite{' '}
           <a href={`tel:${contact.mobile.tel}`}>{contact.mobile.display}</a>.
         </p>
       </div>
@@ -159,11 +159,11 @@ export function InquiryForm({ shoe }: Props) {
           <Field name="name" label="Ime i prezime" error={errors.name} className="sm:col-span-2">
             <input {...control('name', errors.name)} type="text" autoComplete="name" required className="field-input" />
           </Field>
-          <Field name="email" label="E-mail" error={errors.email}>
-            <input {...control('email', errors.email)} type="email" autoComplete="email" required className="field-input" />
+          <Field name="phone" label="Telefon" error={errors.phone}>
+            <input {...control('phone', errors.phone)} type="tel" autoComplete="tel" required className="field-input" />
           </Field>
-          <Field name="phone" label="Telefon (nije obavezno)" error={errors.phone}>
-            <input {...control('phone', errors.phone)} type="tel" autoComplete="tel" className="field-input" />
+          <Field name="email" label="E-mail (nije obavezno)" error={errors.email}>
+            <input {...control('email', errors.email)} type="email" autoComplete="email" className="field-input" />
           </Field>
         </div>
       </fieldset>
@@ -203,7 +203,7 @@ export function InquiryForm({ shoe }: Props) {
           />
           <label
             htmlFor="upit-photos"
-            className="button button-quiet cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-accent"
+            className="button button-secondary cursor-pointer peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
           >
             {photoNames.length ? 'Izaberite druge' : 'Izaberite fotografije'}
           </label>

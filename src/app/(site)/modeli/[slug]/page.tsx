@@ -86,7 +86,7 @@ export default async function ShoePage({ params }: Props) {
             <a href="#upit" className="button">
               Pošaljite upit
             </a>
-            <a href={`tel:${contact.mobile.tel}`} className="button button-quiet">
+            <a href={`tel:${contact.mobile.tel}`} className="button button-secondary">
               Dogovorite dolazak
             </a>
           </p>
