@@ -7,6 +7,8 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  // The dev badge sits over the bottom-left corner and covers text in screenshots.
+  devIndicators: false,
   experimental: {
     // Inquiry photos are shrunk in the browser to stay under this; Vercel's own cap is 4.5 MB.
     serverActions: { bodySizeLimit: '4mb' },
