@@ -63,7 +63,7 @@
 
   /* Anchor links (#upit) land below the sticky header. */
   html {
-    scroll-padding-top: 8rem;
+    scroll-padding-top: 5rem;
   }
 
   @media (min-width: 64rem) {

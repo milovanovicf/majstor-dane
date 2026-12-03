@@ -19,7 +19,7 @@ function Chevron({ up }: { up: boolean }) {
   )
 }
 
-function isActive(href: string, pathname: string) {
+export function isActive(href: string, pathname: string) {
   if (pathname === href || pathname.startsWith(`${href}/`)) return true
   return href === '/katalog' && pathname.startsWith('/modeli/')
 }
@@ -52,8 +52,8 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
   }, [open])
 
   return (
-    <nav aria-label="Glavni meni" className="-mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-5 lg:mx-0 lg:w-auto lg:overflow-visible lg:p-0">
-      <ul className="flex gap-x-3.5 text-small whitespace-nowrap sm:gap-x-5 sm:text-body lg:gap-x-6">
+    <nav aria-label="Glavni meni" className="hidden md:block">
+      <ul className="flex gap-x-5 whitespace-nowrap lg:gap-x-6">
         {navigation.map((item) => {
           const active = isActive(item.href, pathname)
           const link = (
@@ -93,10 +93,7 @@ export function MainNav({ categories }: { categories: MenuCategory[] }) {
               >
                 <Chevron up={open} />
               </button>
-              {/*
-                Under "Modeli" on wide screens. On phones the menu row scrolls sideways, so the box
-                is placed against the header instead, where the scrolling can't clip it.
-              */}
+              {/* Under "Modeli" on wide screens; below that, against the header's left edge. */}
               <div
                 id="meni-modeli"
                 hidden={!open}
